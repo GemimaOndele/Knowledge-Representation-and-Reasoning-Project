@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:swrl="http://www.w3.org/2003/11/swrl#" xml:base="http://www.example.org/menus-contraintes">
+ <owl:Ontology rdf:about="http://www.example.org/menus-contraintes">
+  <rdfs:label xml:lang="fr">Menus et contraintes alimentaires</rdfs:label>
+  <rdfs:comment xml:lang="fr">Ontologie du projet KRR, groupe G9, sujet 7 : composition des plats et compatibilité avec allergies, exclusions et régimes. Principe : « non renseigné » ≠ « absent » (hypothèse du monde ouvert, aucune absence n'est déduite d'une absence d'information).</rdfs:comment>
+
+  <rdfs:comment xml:lang="fr">Groupe G9 — Gemima ONDELE POUROU ; Omar KRARTI ; Elias CREMNITER ; Yaye Aminata DIAGNE. Rendu 5 : OWL, hiérarchie, classes définies et inférences. OWL travaille en monde ouvert : une absence d'information ne prouve pas l'absence d'allergène.</rdfs:comment>
+  <rdfs:seeAlso rdf:resource="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-des-denrees-alimentaires-les-regles-connaitre"/>
+  <rdfs:seeAlso rdf:resource="https://www.sante.fr/allergenes-alimentaires"/>
+  <rdfs:comment xml:lang="fr">Version de démonstration du rendu 5 : extrait du projet complet. Le jeu de données ne prétend pas décrire exhaustivement les recettes ni établir une compatibilité alimentaire. Les règles et les régimes complémentaires sont conservés dans le projet complet.</rdfs:comment>
+ </owl:Ontology>
+
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Personne">
+  <rdfs:label xml:lang="fr">Personne</rdfs:label>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Plat">
+  <rdfs:label xml:lang="fr">Plat</rdfs:label>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Ingrédient">
+  <rdfs:label xml:lang="fr">Ingrédient</rdfs:label>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Allergène">
+  <rdfs:label xml:lang="fr">Allergène</rdfs:label>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#ProduitAnimal">
+  <rdfs:label xml:lang="fr">Produit d'origine animale</rdfs:label>
+  <rdfs:subClassOf rdf:resource="#Ingrédient"/>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Viande">
+  <rdfs:label xml:lang="fr">Viande</rdfs:label>
+  <rdfs:subClassOf rdf:resource="#ProduitAnimal"/>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Poisson">
+  <rdfs:label xml:lang="fr">Poisson</rdfs:label>
+  <rdfs:subClassOf rdf:resource="#ProduitAnimal"/>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#ProduitLaitier">
+  <rdfs:label xml:lang="fr">Produit laitier</rdfs:label>
+  <rdfs:subClassOf rdf:resource="#ProduitAnimal"/>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#IngrédientVégétal">
+  <rdfs:label xml:lang="fr">Ingrédient végétal</rdfs:label>
+  <rdfs:subClassOf rdf:resource="#Ingrédient"/>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" rdf:about="#IngrédientVégétal"><owl:disjointWith rdf:resource="#ProduitAnimal"/></owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#PlatContenantProduitAnimal">
+   <rdfs:label xml:lang="fr">Plat contenant un produit d'origine animale</rdfs:label>
+   <rdfs:comment xml:lang="fr">Définition équivalente : un plat qui contient au moins un produit animal. Le raisonneur doit classer automatiquement les plats satisfaisant la définition.</rdfs:comment>
+   <owl:equivalentClass>
+     <owl:Class>
+       <owl:intersectionOf rdf:parseType="Collection">
+         <rdf:Description rdf:about="#Plat"/>
+         <owl:Restriction>
+           <owl:onProperty rdf:resource="#contient"/>
+           <owl:someValuesFrom rdf:resource="#ProduitAnimal"/>
+         </owl:Restriction>
+       </owl:intersectionOf>
+     </owl:Class>
+   </owl:equivalentClass>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#PlatContenantProduitAnimal">
+  <rdfs:subClassOf>
+   <owl:Restriction>
+    <owl:onProperty rdf:resource="#contient"/>
+    <owl:someValuesFrom rdf:resource="#ProduitAnimal"/>
+   </owl:Restriction>
+  </rdfs:subClassOf>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#PlatContenantViande">
+   <rdfs:label xml:lang="fr">Plat contenant de la viande</rdfs:label>
+   <rdfs:comment xml:lang="fr">Définition équivalente : un plat qui contient au moins un ingrédient classé comme viande.</rdfs:comment>
+   <owl:equivalentClass>
+     <owl:Class>
+       <owl:intersectionOf rdf:parseType="Collection">
+         <rdf:Description rdf:about="#Plat"/>
+         <owl:Restriction>
+           <owl:onProperty rdf:resource="#contient"/>
+           <owl:someValuesFrom rdf:resource="#Viande"/>
+         </owl:Restriction>
+       </owl:intersectionOf>
+     </owl:Class>
+   </owl:equivalentClass>
+ </owl:Class>
+<owl:Class xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#PlatContenantPoisson">
+   <rdfs:label xml:lang="fr">Plat contenant du poisson</rdfs:label>
+   <rdfs:comment xml:lang="fr">Définition équivalente : un plat qui contient au moins un ingrédient classé comme poisson.</rdfs:comment>
+   <owl:equivalentClass>
+     <owl:Class>
+       <owl:intersectionOf rdf:parseType="Collection">
+         <rdf:Description rdf:about="#Plat"/>
+         <owl:Restriction>
+           <owl:onProperty rdf:resource="#contient"/>
+           <owl:someValuesFrom rdf:resource="#Poisson"/>
+         </owl:Restriction>
+       </owl:intersectionOf>
+     </owl:Class>
+   </owl:equivalentClass>
+ </owl:Class>
+ <owl:AllDisjointClasses><owl:members rdf:parseType="Collection"><rdf:Description rdf:about="#Personne"/><rdf:Description rdf:about="#Plat"/><rdf:Description rdf:about="#Ingrédient"/><rdf:Description rdf:about="#Allergène"/></owl:members></owl:AllDisjointClasses>
+<owl:ObjectProperty xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#contient">
+  <rdfs:label xml:lang="fr">contient</rdfs:label>
+  <rdfs:domain rdf:resource="#Plat"/>
+  <rdfs:range rdf:resource="#Ingrédient"/>
+  <rdfs:comment xml:lang="fr">Le plat contient cet ingrédient (directement, ou via un sous-ingrédient grâce à la chaîne de propriétés OWL).</rdfs:comment>
+ </owl:ObjectProperty>
+<owl:ObjectProperty xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" rdf:about="#contient">
+   <owl:propertyChainAxiom rdf:parseType="Collection">
+     <rdf:Description rdf:about="#contient"/>
+     <rdf:Description rdf:about="#aPourSousIngrédient"/>
+   </owl:propertyChainAxiom>
+ </owl:ObjectProperty>
+<owl:ObjectProperty xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#aPourSousIngrédient">
+  <rdfs:label xml:lang="fr">a pour sous-ingrédient</rdfs:label>
+  <rdfs:domain rdf:resource="#Ingrédient"/>
+  <rdfs:range rdf:resource="#Ingrédient"/>
+  <rdfs:comment xml:lang="fr">Composition d'un ingrédient composé (ex. béchamel → lait).</rdfs:comment>
+ </owl:ObjectProperty>
+<owl:ObjectProperty xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#contientAllergène">
+  <rdfs:label xml:lang="fr">contient l'allergène</rdfs:label>
+  <rdfs:domain><owl:Class><owl:unionOf rdf:parseType="Collection"><rdf:Description rdf:about="#Plat"/><rdf:Description rdf:about="#Ingrédient"/></owl:unionOf></owl:Class></rdfs:domain>
+  <rdfs:range rdf:resource="#Allergène"/>
+  <rdfs:comment xml:lang="fr">Utilisée pour les ingrédients (porteurs) et les plats (R1, R2).</rdfs:comment>
+ </owl:ObjectProperty>
+<owl:ObjectProperty xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#estAllergiqueÀ">
+  <rdfs:label xml:lang="fr">est allergique à</rdfs:label>
+  <rdfs:domain rdf:resource="#Personne"/>
+  <rdfs:range rdf:resource="#Allergène"/>
+ </owl:ObjectProperty>
+<owl:ObjectProperty xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#estIncompatibleAvec">
+  <rdfs:label xml:lang="fr">est incompatible avec</rdfs:label>
+  <rdfs:domain rdf:resource="#Plat"/>
+  <rdfs:range rdf:resource="#Personne"/>
+ </owl:ObjectProperty>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Allergène_Lait">
+  <rdf:type rdf:resource="#Allergène"/>
+  <rdfs:label xml:lang="fr">Lait</rdfs:label>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.example.org/menus-contraintes#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Alice">
+  <rdf:type rdf:resource="#Personne"/>
+  <rdfs:label xml:lang="fr">Alice (allergique au lait)</rdfs:label>
+  <estAllergiqueÀ rdf:resource="#Allergène_Lait"/>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.example.org/menus-contraintes#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#LaitEntier">
+  <rdf:type rdf:resource="#ProduitLaitier"/>
+  <rdfs:label xml:lang="fr">Lait entier</rdfs:label>
+  <contientAllergène rdf:resource="#Allergène_Lait"/>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.example.org/menus-contraintes#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#SauceBechamel">
+  <rdf:type rdf:resource="#Ingrédient"/>
+  <rdfs:label xml:lang="fr">Sauce béchamel</rdfs:label>
+  <aPourSousIngrédient rdf:resource="#LaitEntier"/>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Poulet">
+  <rdf:type rdf:resource="#Viande"/>
+  <rdfs:label xml:lang="fr">Poulet</rdfs:label>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.example.org/menus-contraintes#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#PouletRoti">
+  <rdf:type rdf:resource="#Plat"/>
+  <rdfs:label xml:lang="fr">Poulet rôti</rdfs:label>
+  <contient rdf:resource="#Poulet"/>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Saumon">
+  <rdf:type rdf:resource="#Poisson"/>
+  <rdfs:label xml:lang="fr">Saumon</rdfs:label>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#PatesBle">
+  <rdf:type rdf:resource="#IngrédientVégétal"/>
+  <rdfs:label xml:lang="fr">Pâtes de blé</rdfs:label>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.example.org/menus-contraintes#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#PatesSaumon">
+  <rdf:type rdf:resource="#Plat"/>
+  <rdfs:label xml:lang="fr">Pâtes au saumon</rdfs:label>
+  <contient rdf:resource="#PatesBle"/>
+  <contient rdf:resource="#Saumon"/>
+ </owl:NamedIndividual>
+<owl:NamedIndividual xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.example.org/menus-contraintes#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#Gratin">
+  <rdf:type rdf:resource="#Plat"/>
+  <rdfs:label xml:lang="fr">Gratin de pommes de terre</rdfs:label>
+  <contient rdf:resource="#SauceBechamel"/>
+ </owl:NamedIndividual>
+<swrl:Imp xmlns:swrl="http://www.w3.org/2003/11/swrl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#R1">
+  <rdfs:label>R1</rdfs:label>
+  <rdfs:comment xml:lang="fr">Si un sous-ingrédient contient un allergène, l'ingrédient qui le contient est porteur de cet allergène.</rdfs:comment>
+  <swrl:body><swrl:AtomList><rdf:first><swrl:ClassAtom><swrl:classPredicate rdf:resource="#Ingrédient"/><swrl:argument1 rdf:resource="urn:swrl#i"/></swrl:ClassAtom></rdf:first><rdf:rest><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#aPourSousIngrédient"/><swrl:argument1 rdf:resource="urn:swrl#i"/><swrl:argument2 rdf:resource="urn:swrl#s"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#contientAllergène"/><swrl:argument1 rdf:resource="urn:swrl#s"/><swrl:argument2 rdf:resource="urn:swrl#a"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><rdf:Description rdf:about="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/></rdf:rest></swrl:AtomList></rdf:rest></swrl:AtomList></rdf:rest></swrl:AtomList></swrl:body>
+  <swrl:head><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#contientAllergène"/><swrl:argument1 rdf:resource="urn:swrl#i"/><swrl:argument2 rdf:resource="urn:swrl#a"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><rdf:Description rdf:about="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/></rdf:rest></swrl:AtomList></swrl:head>
+ </swrl:Imp>
+<swrl:Imp xmlns:swrl="http://www.w3.org/2003/11/swrl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#R2">
+  <rdfs:label>R2</rdfs:label>
+  <rdfs:comment xml:lang="fr">Si un plat contient un ingrédient porteur d'un allergène, le plat contient cet allergène.</rdfs:comment>
+  <swrl:body><swrl:AtomList><rdf:first><swrl:ClassAtom><swrl:classPredicate rdf:resource="#Plat"/><swrl:argument1 rdf:resource="urn:swrl#p"/></swrl:ClassAtom></rdf:first><rdf:rest><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#contient"/><swrl:argument1 rdf:resource="urn:swrl#p"/><swrl:argument2 rdf:resource="urn:swrl#i"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#contientAllergène"/><swrl:argument1 rdf:resource="urn:swrl#i"/><swrl:argument2 rdf:resource="urn:swrl#a"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><rdf:Description rdf:about="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/></rdf:rest></swrl:AtomList></rdf:rest></swrl:AtomList></rdf:rest></swrl:AtomList></swrl:body>
+  <swrl:head><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#contientAllergène"/><swrl:argument1 rdf:resource="urn:swrl#p"/><swrl:argument2 rdf:resource="urn:swrl#a"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><rdf:Description rdf:about="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/></rdf:rest></swrl:AtomList></swrl:head>
+ </swrl:Imp>
+<swrl:Imp xmlns:swrl="http://www.w3.org/2003/11/swrl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" rdf:about="#R3">
+  <rdfs:label>R3</rdfs:label>
+  <rdfs:comment xml:lang="fr">Si une personne est allergique à un allergène présent dans un plat, le plat est incompatible avec elle.</rdfs:comment>
+  <swrl:body><swrl:AtomList><rdf:first><swrl:ClassAtom><swrl:classPredicate rdf:resource="#Plat"/><swrl:argument1 rdf:resource="urn:swrl#p"/></swrl:ClassAtom></rdf:first><rdf:rest><swrl:AtomList><rdf:first><swrl:ClassAtom><swrl:classPredicate rdf:resource="#Personne"/><swrl:argument1 rdf:resource="urn:swrl#x"/></swrl:ClassAtom></rdf:first><rdf:rest><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#contientAllergène"/><swrl:argument1 rdf:resource="urn:swrl#p"/><swrl:argument2 rdf:resource="urn:swrl#a"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#estAllergiqueÀ"/><swrl:argument1 rdf:resource="urn:swrl#x"/><swrl:argument2 rdf:resource="urn:swrl#a"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><rdf:Description rdf:about="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/></rdf:rest></swrl:AtomList></rdf:rest></swrl:AtomList></rdf:rest></swrl:AtomList></rdf:rest></swrl:AtomList></swrl:body>
+  <swrl:head><swrl:AtomList><rdf:first><swrl:IndividualPropertyAtom><swrl:propertyPredicate rdf:resource="#estIncompatibleAvec"/><swrl:argument1 rdf:resource="urn:swrl#p"/><swrl:argument2 rdf:resource="urn:swrl#x"/></swrl:IndividualPropertyAtom></rdf:first><rdf:rest><rdf:Description rdf:about="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/></rdf:rest></swrl:AtomList></swrl:head>
+ </swrl:Imp>
+ <swrl:Variable rdf:about="urn:swrl#i"/>
+ <swrl:Variable rdf:about="urn:swrl#p"/>
+ <swrl:Variable rdf:about="urn:swrl#s"/>
+ <swrl:Variable rdf:about="urn:swrl#x"/>
+ <swrl:Variable rdf:about="urn:swrl#a"/>
+</rdf:RDF>

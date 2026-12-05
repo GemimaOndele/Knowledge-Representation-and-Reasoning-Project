@@ -1,0 +1,36 @@
+name: Validation HermiT - rendu 5
+on:
+  push:
+    branches: [main]
+    paths:
+      - '01_ontologie/rendu5/**'
+      - '.github/workflows/hermit-rendu5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hermit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01_ontologie/rendu5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Validate OWL with HermiT
+        shell: bash
+        run: |
+          set -euo pipefail
+          mvn -B -q dependency:build-classpath -Dmdep.outputFile=cp.txt
+          javac -encoding UTF-8 -cp "$(cat cp.txt)" ValidateRendu5.java
+          sha256sum G9_Rendu5_Ontologie_Simplifiee.owl | tee hermit-rendu5.log
+          java -cp ".:$(cat cp.txt)" ValidateRendu5 G9_Rendu5_Ontologie_Simplifiee.owl | tee -a hermit-rendu5.log
+          cat hermit-rendu5.log >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hermit-rendu5
+          path: 01_ontologie/rendu5/hermit-rendu5.log
