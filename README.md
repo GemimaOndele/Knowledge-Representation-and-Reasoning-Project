@@ -25,7 +25,7 @@ Consulter [SUIVI_PROJET_G9.md](SUIVI_PROJET_G9.md) pour le suivi des séances.
 - Séance 5 : RDF et requêtes SPARQL.
 - Séance 6 : rapport, code, démonstration et soutenance ; date à confirmer.
 
-Les fichiers de travail seront intégrés progressivement. La présence d'un fichier dans le dépôt ne constitue pas une confirmation de remise sur Boostcamp.
+Les livrables techniques ont été intégrés dans `main` le 5 décembre 2026. Pour le rendu nº 5, utiliser [l’ontologie OWL](01_ontologie/Menus_Contraintes_G9_Protege.owl). Le [guide technique](GUIDE_TECHNIQUE.md) détaille les règles, les graphes, les tests et la reproduction. Le rapport final et les slides seront ajoutés après validation collective. La présence d'un fichier dans le dépôt ne constitue pas une confirmation de remise sur Boostcamp.
 
 ## Références officielles
 
