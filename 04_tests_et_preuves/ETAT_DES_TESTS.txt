@@ -1,0 +1,8 @@
+G9 — synthèse de validation, 5 décembre 2026
+Moteur Python : 18 faits initiaux, 12 règles actives, 12 déductions, 30 faits au point fixe, profondeur max. 3.
+RDF : 855 triplets assertés ; 892 après le fragment Python ; 971 exportés par la session HermiT fournie.
+HermiT (journal archivé) : 266 axiomes, 387 après matérialisation, cohérence vraie, zéro classe nommée insatisfiable.
+Contrôles Python : 9 tests réussis, dont quatre contrôles supplémentaires de l'export HermiT.
+SPARQL : 9 requêtes exécutées sur 3 graphes, 27 CSV. 14 incompatibilités expliquées, 3 correspondances d'allergie, 36 couples de profils (14 incompatibles, 1 vérification, 3 signalements lactose, 18 informations insuffisantes).
+Aucune compatibilité positive n'est déduite d'une information absente.
+Les scripts et résultats ne certifient pas la sécurité réelle d'un aliment. Le raisonneur HermiT n'a pas été relancé dans le nouvel environnement, mais son export et son journal ont été contrôlés.

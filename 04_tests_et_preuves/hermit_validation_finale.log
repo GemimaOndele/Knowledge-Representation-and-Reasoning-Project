@@ -1,0 +1,274 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/logback-classic.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/plugins/rdf-library-3.0.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [ch.qos.logback.classic.util.ContextSelectorStaticBinder]
+13:52:40.091 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading file META-INF/services/org.semanticweb.owlapi.model.OWLOntologyManager
+13:52:40.096 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLOntologyManager
+13:52:40.096 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLOntologyManager
+13:52:40.096 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLOntologyManager
+13:52:40.140 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading file META-INF/services/org.semanticweb.owlapi.model.OWLDataFactory
+13:52:40.141 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLDataFactory
+13:52:40.141 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLDataFactory
+13:52:40.141 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLDataFactory
+13:52:40.382 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting object uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl@6156496
+13:52:40.406 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading file META-INF/services/org.semanticweb.owlapi.model.OWLOntologyFactory
+13:52:40.407 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLOntologyFactory
+13:52:40.407 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLOntologyFactory
+13:52:40.408 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLOntologyFactory
+13:52:40.413 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[uk.ac.manchester.cs.owl.owlapi.OWLOntologyFactoryImpl@27ae2fd0]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setOntologyFactories(java.util.Set).
+13:52:40.419 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading file META-INF/services/org.semanticweb.owlapi.io.OWLParserFactory
+13:52:40.421 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.io.OWLParserFactory
+13:52:40.422 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.io.OWLParserFactory
+13:52:40.422 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.io.OWLParserFactory
+13:52:40.467 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[org.semanticweb.owlapi.rio.RioN3ParserFactory@76508ed1, org.semanticweb.owlapi.rio.RioTurtleParserFactory@7722c3c3, org.semanticweb.owlapi.rio.RioRDFaParserFactory@27ce24aa, org.semanticweb.owlapi.rio.RioTrixParserFactory@2c767a52, org.semanticweb.owlapi.owlxml.parser.OWLXMLParserFactory@6eda5c9, org.semanticweb.owlapi.rio.RioBinaryRdfParserFactory@5e82df6a, org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParserFactory@61df66b6, org.semanticweb.owlapi.rio.RioJsonParserFactory@1725dc0f, org.semanticweb.owlapi.rdf.rdfxml.parser.RDFXMLParserFactory@72057ecf, org.semanticweb.owlapi.oboformat.OBOFormatOWLAPIParserFactory@43195e57, org.semanticweb.owlapi.rio.RioRDFXMLParserFactory@28eaa59a, org.semanticweb.owlapi.krss2.parser.KRSS2OWLParserFactory@188715b5, org.semanticweb.owlapi.rio.RioJsonLDParserFactory@1817d444, org.semanticweb.owlapi.rio.RioTrigParserFactory@3c407114, org.semanticweb.owlapi.functional.parser.OWLFunctionalSyntaxOWLParserFactory@7714e963, org.semanticweb.owlapi.rio.RioNQuadsParserFactory@4f209819, org.semanticweb.owlapi.rio.RioNTriplesParserFactory@72f926e6, org.semanticweb.owlapi.rdf.turtle.parser.TurtleOntologyParserFactory@7193666c]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setOntologyParsers(java.util.Set).
+13:52:40.468 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading file META-INF/services/org.semanticweb.owlapi.model.OWLOntologyIRIMapper
+13:52:40.470 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - No files found for META-INF/services/org.semanticweb.owlapi.model.OWLOntologyIRIMapper
+13:52:40.470 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setIRIMappers(java.util.Set).
+13:52:40.471 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading file META-INF/services/org.semanticweb.owlapi.model.OWLStorerFactory
+13:52:40.471 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLStorerFactory
+13:52:40.472 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLStorerFactory
+13:52:40.472 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading URL for service jar:file:/[CHEMIN_PERSONNEL_MASQUE]/Downloads/Protege-5.6.9-platform-independent/Protege-5.6.9/bundles/owlapi-osgidistribution.jar!/META-INF/services/org.semanticweb.owlapi.model.OWLStorerFactory
+13:52:40.483 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[org.semanticweb.owlapi.rio.RioJsonStorerFactory@6c64cb25, org.semanticweb.owlapi.latex.renderer.LatexStorerFactory@36bc55de, org.semanticweb.owlapi.rio.RioTrixStorerFactory@595b007d, org.semanticweb.owlapi.rio.RioJsonLDStorerFactory@245b4bdc, org.semanticweb.owlapi.krss2.renderer.KRSS2OWLSyntaxStorerFactory@79e2c065, org.semanticweb.owlapi.rio.RioRDFXMLStorerFactory@16293aa2, org.semanticweb.owlapi.rdf.rdfxml.renderer.RDFXMLStorerFactory@2d7275fc, org.semanticweb.owlapi.owlxml.renderer.OWLXMLStorerFactory@399f45b1, org.semanticweb.owlapi.rio.RioBinaryRdfStorerFactory@dd8ba08, org.semanticweb.owlapi.rio.RioNTriplesStorerFactory@5c5eefef, org.semanticweb.owlapi.functional.renderer.FunctionalSyntaxStorerFactory@38c6f217, org.semanticweb.owlapi.dlsyntax.renderer.DLSyntaxHTMLStorerFactory@1d2adfbe, org.semanticweb.owlapi.rdf.turtle.renderer.TurtleStorerFactory@3a93b025, org.semanticweb.owlapi.rio.RioN3StorerFactory@6ae5aa72, org.semanticweb.owlapi.rio.RioTrigStorerFactory@5158b42f, org.semanticweb.owlapi.rio.RioNQuadsStorerFactory@222545dc, org.semanticweb.owlapi.dlsyntax.renderer.DLSyntaxStorerFactory@436813f3, org.semanticweb.owlapi.manchestersyntax.renderer.ManchesterSyntaxStorerFactory@478190fc, org.semanticweb.owlapi.oboformat.OBOFormatStorerFactory@74fe5c40, org.semanticweb.owlapi.rio.RioTurtleStorerFactory@72d1ad2e]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setOntologyStorers(java.util.Set).
+13:52:40.857 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.TripleLogger - Total number of triples: 892
+13:52:40.866 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#s>))
+13:52:40.874 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.874 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#i>))
+13:52:40.874 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#aPourSousIngrédient> Variable(<urn:swrl#i>) Variable(<urn:swrl#s>))
+13:52:40.876 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIncompatibleAvec> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.876 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.877 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.879 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contientAllergène> Variable(<urn:swrl#p>) <http://www.example.org/menus-contraintes#Allergène_Gluten>)
+13:52:40.879 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#suitRégime> Variable(<urn:swrl#x>) <http://www.example.org/menus-contraintes#Régime_SansGluten>)
+13:52:40.880 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIncompatibleAvec> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.880 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.880 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.880 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#suitRégime> Variable(<urn:swrl#x>) <http://www.example.org/menus-contraintes#Régime_Pescetarien>)
+13:52:40.880 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#i>))
+13:52:40.880 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Viande> Variable(<urn:swrl#i>))
+13:52:40.881 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contientAllergène> Variable(<urn:swrl#i>) Variable(<urn:swrl#a>))
+13:52:40.881 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Ingrédient> Variable(<urn:swrl#i>))
+13:52:40.882 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#aPourSousIngrédient> Variable(<urn:swrl#i>) Variable(<urn:swrl#s>))
+13:52:40.882 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contientAllergène> Variable(<urn:swrl#s>) Variable(<urn:swrl#a>))
+13:52:40.884 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIncompatibleAvec> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.884 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.884 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.884 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#i>))
+13:52:40.884 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#ProduitAnimal> Variable(<urn:swrl#i>))
+13:52:40.884 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#suitRégime> Variable(<urn:swrl#x>) <http://www.example.org/menus-contraintes#Régime_Vegetalien>)
+13:52:40.886 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIncompatibleAvec> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.886 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.886 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.886 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contientAllergène> Variable(<urn:swrl#p>) Variable(<urn:swrl#a>))
+13:52:40.886 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estAllergiqueÀ> Variable(<urn:swrl#x>) Variable(<urn:swrl#a>))
+13:52:40.887 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIncompatibleAvec> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.888 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.888 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.888 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#i>))
+13:52:40.888 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#exclutIngrédient> Variable(<urn:swrl#x>) Variable(<urn:swrl#i>))
+13:52:40.889 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIncompatibleAvec> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.890 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.890 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.890 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#i>))
+13:52:40.890 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Viande> Variable(<urn:swrl#i>))
+13:52:40.890 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#suitRégime> Variable(<urn:swrl#x>) <http://www.example.org/menus-contraintes#Régime_Vegetarien>)
+13:52:40.891 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#compatibiliteNonValidee> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.892 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.892 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.892 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#peutContenirTraces> Variable(<urn:swrl#p>) Variable(<urn:swrl#a>))
+13:52:40.892 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estAllergiqueÀ> Variable(<urn:swrl#x>) Variable(<urn:swrl#a>))
+13:52:40.893 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#verificationNecessairePour> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.893 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.893 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.894 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#peutContenirTraces> Variable(<urn:swrl#p>) Variable(<urn:swrl#a>))
+13:52:40.894 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estAllergiqueÀ> Variable(<urn:swrl#x>) Variable(<urn:swrl#a>))
+13:52:40.895 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#doitSignalerA> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.895 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.895 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.895 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIntolérantÀ> Variable(<urn:swrl#x>) <http://www.example.org/menus-contraintes#Allergène_Lactose>)
+13:52:40.895 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contientAllergène> Variable(<urn:swrl#p>) <http://www.example.org/menus-contraintes#Allergène_Lactose>)
+13:52:40.896 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contientAllergène> Variable(<urn:swrl#p>) Variable(<urn:swrl#a>))
+13:52:40.896 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.896 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#i>))
+13:52:40.896 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contientAllergène> Variable(<urn:swrl#i>) Variable(<urn:swrl#a>))
+13:52:40.897 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#estIncompatibleAvec> Variable(<urn:swrl#p>) Variable(<urn:swrl#x>))
+13:52:40.897 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Plat> Variable(<urn:swrl#p>))
+13:52:40.897 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Personne> Variable(<urn:swrl#x>))
+13:52:40.897 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#contient> Variable(<urn:swrl#p>) Variable(<urn:swrl#i>))
+13:52:40.897 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ClassAtom(<http://www.example.org/menus-contraintes#Poisson> Variable(<urn:swrl#i>))
+13:52:40.897 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectPropertyAtom(<http://www.example.org/menus-contraintes#suitRégime> Variable(<urn:swrl#x>) <http://www.example.org/menus-contraintes#Régime_Vegetarien>)
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Lait>
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Lactose>
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Gluten>
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Oeufs>
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Arachide>
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Poissons>
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Crustaces>
+13:52:40.919 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Soja>
+13:52:40.920 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_FruitsACoque>
+13:52:40.920 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Celeri>
+13:52:40.920 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Moutarde>
+13:52:40.920 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Sesame>
+13:52:40.920 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Sulfites>
+13:52:40.920 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Lupin>
+13:52:40.920 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène_Mollusques>
+13:52:40.926 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Personne>
+13:52:40.926 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Plat>
+13:52:40.927 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Ingrédient>
+13:52:40.927 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Allergène>
+13:52:40.927 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Régime>
+13:52:40.927 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Régime_Vegetarien>
+13:52:40.927 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Régime_Vegetalien>
+13:52:40.927 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Régime_Pescetarien>
+13:52:40.928 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Régime_SansGluten>
+13:52:40.932 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Plat>
+13:52:40.932 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Ingrédient>
+13:52:40.935 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#contient>
+13:52:40.936 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#aPourSousIngrédient>
+13:52:40.938 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Plat>
+13:52:40.941 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectSomeValuesFrom(<http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#Poisson>)
+13:52:40.944 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Plat>
+13:52:40.944 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectSomeValuesFrom(<http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#Viande>)
+13:52:40.944 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: <http://www.example.org/menus-contraintes#Plat>
+13:52:40.944 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.OptimisedListTranslator - list: ObjectSomeValuesFrom(<http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#ProduitAnimal>)
+13:52:40.953 [main] DEBUG org.semanticweb.owlapi.rdf.rdfxml.parser.TripleLogger - Loaded OntologyID(OntologyIRI(<http://www.example.org/menus-contraintes>) VersionIRI(<null>))
+FILE=[CHEMIN_PERSONNEL_MASQUE]\OneDrive\Documents\ChatGPT\Knowledge Representation and Reasoning Project\livrable\G9_Ontologie_Protege_05_decembre.owl
+REASONER=HermiT 1.4.3.456 (installed Protege plugin)
+AXIOMS=266 CLASSES=14 INDIVIDUALS=41
+SWRL=13 EQUIVALENCES=3
+13:52:41.088 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting object uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl@79d94571
+13:52:41.089 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[uk.ac.manchester.cs.owl.owlapi.OWLOntologyFactoryImpl@4dd02341]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setOntologyFactories(java.util.Set).
+13:52:41.090 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[org.semanticweb.owlapi.rio.RioJsonLDParserFactory@7a1a3478, org.semanticweb.owlapi.rio.RioTrigParserFactory@25bfcafd, org.semanticweb.owlapi.rio.RioNQuadsParserFactory@222eb8aa, org.semanticweb.owlapi.rio.RioBinaryRdfParserFactory@3212a8d7, org.semanticweb.owlapi.rio.RioTrixParserFactory@4b6690c0, org.semanticweb.owlapi.rdf.rdfxml.parser.RDFXMLParserFactory@39fcbef6, org.semanticweb.owlapi.rio.RioRDFaParserFactory@1852a3ff, org.semanticweb.owlapi.rio.RioTurtleParserFactory@46268f08, org.semanticweb.owlapi.functional.parser.OWLFunctionalSyntaxOWLParserFactory@7cf6a5f9, org.semanticweb.owlapi.owlxml.parser.OWLXMLParserFactory@623e088f, org.semanticweb.owlapi.oboformat.OBOFormatOWLAPIParserFactory@66565121, org.semanticweb.owlapi.krss2.parser.KRSS2OWLParserFactory@71454b9d, org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParserFactory@2a76840c, org.semanticweb.owlapi.rio.RioN3ParserFactory@55dfcc6, org.semanticweb.owlapi.rio.RioJsonParserFactory@495b0487, org.semanticweb.owlapi.rio.RioRDFXMLParserFactory@7203c7ff, org.semanticweb.owlapi.rio.RioNTriplesParserFactory@93cf163, org.semanticweb.owlapi.rdf.turtle.parser.TurtleOntologyParserFactory@eda25e5]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setOntologyParsers(java.util.Set).
+13:52:41.090 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Loading file META-INF/services/org.semanticweb.owlapi.model.OWLOntologyIRIMapper
+13:52:41.090 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - No files found for META-INF/services/org.semanticweb.owlapi.model.OWLOntologyIRIMapper
+13:52:41.091 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setIRIMappers(java.util.Set).
+13:52:41.091 [main] DEBUG org.semanticweb.owlapi.utilities.Injector - Injecting values [[org.semanticweb.owlapi.rio.RioJsonStorerFactory@35f26e72, org.semanticweb.owlapi.manchestersyntax.renderer.ManchesterSyntaxStorerFactory@74c79fa2, org.semanticweb.owlapi.rio.RioTurtleStorerFactory@6399551e, org.semanticweb.owlapi.rdf.rdfxml.renderer.RDFXMLStorerFactory@13d73fa, org.semanticweb.owlapi.owlxml.renderer.OWLXMLStorerFactory@5023bb8b, org.semanticweb.owlapi.rio.RioNTriplesStorerFactory@49c6c24f, org.semanticweb.owlapi.oboformat.OBOFormatStorerFactory@63a270c9, org.semanticweb.owlapi.krss2.renderer.KRSS2OWLSyntaxStorerFactory@1e0f9063, org.semanticweb.owlapi.functional.renderer.FunctionalSyntaxStorerFactory@5d5f10b2, org.semanticweb.owlapi.latex.renderer.LatexStorerFactory@7642df8f, org.semanticweb.owlapi.rio.RioNQuadsStorerFactory@67304a40, org.semanticweb.owlapi.rio.RioTrigStorerFactory@79351f41, org.semanticweb.owlapi.rio.RioN3StorerFactory@2d6764b2, org.semanticweb.owlapi.rio.RioBinaryRdfStorerFactory@3d2ee678, org.semanticweb.owlapi.rdf.turtle.renderer.TurtleStorerFactory@53bd8fca, org.semanticweb.owlapi.dlsyntax.renderer.DLSyntaxStorerFactory@5cde6747, org.semanticweb.owlapi.rio.RioRDFXMLStorerFactory@6fe1b4fb, org.semanticweb.owlapi.dlsyntax.renderer.DLSyntaxHTMLStorerFactory@3e30646a, org.semanticweb.owlapi.rio.RioJsonLDStorerFactory@6179e425, org.semanticweb.owlapi.rio.RioTrixStorerFactory@1c32386d]] on method public void uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl.setOntologyStorers(java.util.Set).
+CONSISTENT=true
+UNSATISFIABLE_NAMED_CLASSES=0
+CLASS=Allergène DIRECT_SUPERS=Nodeset[Node( owl:Thing )]
+EQUIVALENT=Allergène Node( <http://www.example.org/menus-contraintes#Allergène> )
+CLASS=Ingrédient DIRECT_SUPERS=Nodeset[Node( owl:Thing )]
+EQUIVALENT=Ingrédient Node( <http://www.example.org/menus-contraintes#Ingrédient> )
+CLASS=IngrédientVégétal DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#Ingrédient> )]
+EQUIVALENT=IngrédientVégétal Node( <http://www.example.org/menus-contraintes#IngrédientVégétal> )
+CLASS=Oeuf DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#ProduitAnimal> )]
+EQUIVALENT=Oeuf Node( <http://www.example.org/menus-contraintes#Oeuf> )
+CLASS=Personne DIRECT_SUPERS=Nodeset[Node( owl:Thing )]
+EQUIVALENT=Personne Node( <http://www.example.org/menus-contraintes#Personne> )
+CLASS=Plat DIRECT_SUPERS=Nodeset[Node( owl:Thing )]
+EQUIVALENT=Plat Node( <http://www.example.org/menus-contraintes#Plat> )
+CLASS=PlatContenantPoisson DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> )]
+EQUIVALENT=PlatContenantPoisson Node( <http://www.example.org/menus-contraintes#PlatContenantPoisson> )
+CLASS=PlatContenantProduitAnimal DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#Plat> )]
+EQUIVALENT=PlatContenantProduitAnimal Node( <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> )
+CLASS=PlatContenantViande DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> )]
+EQUIVALENT=PlatContenantViande Node( <http://www.example.org/menus-contraintes#PlatContenantViande> )
+CLASS=Poisson DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#ProduitAnimal> )]
+EQUIVALENT=Poisson Node( <http://www.example.org/menus-contraintes#Poisson> )
+CLASS=ProduitAnimal DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#Ingrédient> )]
+EQUIVALENT=ProduitAnimal Node( <http://www.example.org/menus-contraintes#ProduitAnimal> )
+CLASS=ProduitLaitier DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#ProduitAnimal> )]
+EQUIVALENT=ProduitLaitier Node( <http://www.example.org/menus-contraintes#ProduitLaitier> )
+CLASS=Régime DIRECT_SUPERS=Nodeset[Node( owl:Thing )]
+EQUIVALENT=Régime Node( <http://www.example.org/menus-contraintes#Régime> )
+CLASS=Viande DIRECT_SUPERS=Nodeset[Node( <http://www.example.org/menus-contraintes#ProduitAnimal> )]
+EQUIVALENT=Viande Node( <http://www.example.org/menus-contraintes#Viande> )
+INFERRED_TYPE=Alice : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Arachide : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Celeri : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Crustaces : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_FruitsACoque : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Gluten : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Lactose : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Lait : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Lupin : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Mollusques : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Moutarde : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Oeufs : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Poissons : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Sesame : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Soja : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Allergène_Sulfites : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=BarreChocolat : PlatContenantProduitAnimal
+INFERRED_TYPE=BarreChocolat : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=BarreChocolat compatibiliteNonValidee Farid
+INFERRED_PROPERTY=BarreChocolat contientAllergène Allergène_Lactose
+INFERRED_PROPERTY=BarreChocolat contientAllergène Allergène_Lait
+INFERRED_PROPERTY=BarreChocolat doitSignalerA Emma
+INFERRED_PROPERTY=BarreChocolat estIncompatibleAvec Alice
+INFERRED_PROPERTY=BarreChocolat estIncompatibleAvec Chloe
+INFERRED_PROPERTY=BarreChocolat verificationNecessairePour Farid
+INFERRED_TYPE=Beurre : ProduitAnimal
+INFERRED_TYPE=Beurre : Ingrédient
+INFERRED_TYPE=Beurre : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Bob : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Chloe : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=David : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Emma : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Farid : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=FarineBle : Ingrédient
+INFERRED_TYPE=FarineBle : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Gratin : PlatContenantProduitAnimal
+INFERRED_TYPE=Gratin : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=Gratin contient FarineBle
+INFERRED_PROPERTY=Gratin contient LaitEntier
+INFERRED_PROPERTY=Gratin contientAllergène Allergène_Lactose
+INFERRED_PROPERTY=Gratin contientAllergène Allergène_Gluten
+INFERRED_PROPERTY=Gratin contientAllergène Allergène_Lait
+INFERRED_PROPERTY=Gratin doitSignalerA Emma
+INFERRED_PROPERTY=Gratin estIncompatibleAvec Alice
+INFERRED_PROPERTY=Gratin estIncompatibleAvec David
+INFERRED_PROPERTY=Gratin estIncompatibleAvec Chloe
+INFERRED_TYPE=LaitEntier : ProduitAnimal
+INFERRED_TYPE=LaitEntier : Ingrédient
+INFERRED_TYPE=LaitEntier : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=OeufEntier : ProduitAnimal
+INFERRED_TYPE=OeufEntier : Ingrédient
+INFERRED_TYPE=OeufEntier : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Omelette : PlatContenantProduitAnimal
+INFERRED_TYPE=Omelette : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=Omelette contientAllergène Allergène_Lactose
+INFERRED_PROPERTY=Omelette contientAllergène Allergène_Oeufs
+INFERRED_PROPERTY=Omelette contientAllergène Allergène_Lait
+INFERRED_PROPERTY=Omelette doitSignalerA Emma
+INFERRED_PROPERTY=Omelette estIncompatibleAvec Alice
+INFERRED_PROPERTY=Omelette estIncompatibleAvec Chloe
+INFERRED_TYPE=PatesBle : Ingrédient
+INFERRED_TYPE=PatesBle : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=PatesBle contientAllergène Allergène_Gluten
+INFERRED_TYPE=PatesSaumon : PlatContenantProduitAnimal
+INFERRED_TYPE=PatesSaumon : PlatContenantPoisson
+INFERRED_TYPE=PatesSaumon : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=PatesSaumon contient FarineBle
+INFERRED_PROPERTY=PatesSaumon contientAllergène Allergène_Gluten
+INFERRED_PROPERTY=PatesSaumon contientAllergène Allergène_Poissons
+INFERRED_PROPERTY=PatesSaumon estIncompatibleAvec David
+INFERRED_PROPERTY=PatesSaumon estIncompatibleAvec Chloe
+INFERRED_PROPERTY=PatesSaumon estIncompatibleAvec Bob
+INFERRED_TYPE=Poulet : ProduitAnimal
+INFERRED_TYPE=Poulet : Ingrédient
+INFERRED_TYPE=Poulet : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=PouletRoti : PlatContenantProduitAnimal
+INFERRED_TYPE=PouletRoti : PlatContenantViande
+INFERRED_TYPE=PouletRoti : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=PouletRoti estIncompatibleAvec Chloe
+INFERRED_PROPERTY=PouletRoti estIncompatibleAvec Emma
+INFERRED_PROPERTY=PouletRoti estIncompatibleAvec Bob
+INFERRED_TYPE=Régime_Pescetarien : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Régime_SansGluten : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Régime_Vegetalien : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Régime_Vegetarien : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Salade : Ingrédient
+INFERRED_TYPE=Salade : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=SaladeTomate : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=SaladeTomate estIncompatibleAvec Farid
+INFERRED_TYPE=SauceBechamel : http://www.w3.org/2002/07/owl#Thing
+INFERRED_PROPERTY=SauceBechamel contientAllergène Allergène_Lactose
+INFERRED_PROPERTY=SauceBechamel contientAllergène Allergène_Gluten
+INFERRED_PROPERTY=SauceBechamel contientAllergène Allergène_Lait
+INFERRED_TYPE=Saumon : ProduitAnimal
+INFERRED_TYPE=Saumon : Ingrédient
+INFERRED_TYPE=Saumon : http://www.w3.org/2002/07/owl#Thing
+INFERRED_TYPE=Tomate : Ingrédient
+INFERRED_TYPE=Tomate : http://www.w3.org/2002/07/owl#Thing
+MATERIALIZED_AXIOMS=387

@@ -1,0 +1,1208 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.w3.org/2002/07/owl#> .
+
+[ rdf:type owl:Ontology
+ ] .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.example.org/menus-contraintes#aPourSousIngrédient
+<http://www.example.org/menus-contraintes#aPourSousIngrédient> rdf:type owl:ObjectProperty ;
+                                                               rdfs:domain <http://www.example.org/menus-contraintes#Ingrédient> ;
+                                                               rdfs:range <http://www.example.org/menus-contraintes#Ingrédient> ;
+                                                               rdfs:comment "Composition d'un ingrédient composé (ex. béchamel → lait)."@fr ;
+                                                               rdfs:label "a pour sous-ingrédient"@fr .
+
+
+###  http://www.example.org/menus-contraintes#compatibiliteNonValidee
+<http://www.example.org/menus-contraintes#compatibiliteNonValidee> rdf:type owl:ObjectProperty ;
+                                                                   rdfs:domain <http://www.example.org/menus-contraintes#Plat> ;
+                                                                   rdfs:range <http://www.example.org/menus-contraintes#Personne> ;
+                                                                   rdfs:comment "R11."@fr ;
+                                                                   rdfs:label "compatibilité non validée pour"@fr .
+
+
+###  http://www.example.org/menus-contraintes#contient
+<http://www.example.org/menus-contraintes#contient> rdf:type owl:ObjectProperty ;
+                                                    rdfs:domain <http://www.example.org/menus-contraintes#Plat> ;
+                                                    rdfs:range <http://www.example.org/menus-contraintes#Ingrédient> ;
+                                                    owl:propertyChainAxiom ( <http://www.example.org/menus-contraintes#contient>
+                                                                             <http://www.example.org/menus-contraintes#aPourSousIngrédient>
+                                                                           ) ;
+                                                    rdfs:comment "Le plat contient cet ingrédient (directement, ou via un sous-ingrédient grâce à la règle R0)."@fr ;
+                                                    rdfs:label "contient"@fr .
+
+
+###  http://www.example.org/menus-contraintes#contientAllergène
+<http://www.example.org/menus-contraintes#contientAllergène> rdf:type owl:ObjectProperty ;
+                                                             rdfs:domain [ rdf:type owl:Class ;
+                                                                           owl:unionOf ( <http://www.example.org/menus-contraintes#Ingrédient>
+                                                                                         <http://www.example.org/menus-contraintes#Plat>
+                                                                                       )
+                                                                         ] ;
+                                                             rdfs:range <http://www.example.org/menus-contraintes#Allergène> ;
+                                                             rdfs:comment "Utilisée pour les ingrédients (porteurs) et les plats (R1, R2)."@fr ;
+                                                             rdfs:label "contient l'allergène"@fr .
+
+
+###  http://www.example.org/menus-contraintes#doitSignalerA
+<http://www.example.org/menus-contraintes#doitSignalerA> rdf:type owl:ObjectProperty ;
+                                                         rdfs:domain <http://www.example.org/menus-contraintes#Plat> ;
+                                                         rdfs:range <http://www.example.org/menus-contraintes#Personne> ;
+                                                         rdfs:comment "R10 : signalement de la présence de lactose."@fr ;
+                                                         rdfs:label "doit signaler une présence à"@fr .
+
+
+###  http://www.example.org/menus-contraintes#estAllergiqueÀ
+<http://www.example.org/menus-contraintes#estAllergiqueÀ> rdf:type owl:ObjectProperty ;
+                                                          rdfs:domain <http://www.example.org/menus-contraintes#Personne> ;
+                                                          rdfs:range <http://www.example.org/menus-contraintes#Allergène> ;
+                                                          rdfs:label "est allergique à"@fr .
+
+
+###  http://www.example.org/menus-contraintes#estIncompatibleAvec
+<http://www.example.org/menus-contraintes#estIncompatibleAvec> rdf:type owl:ObjectProperty ;
+                                                               rdfs:domain <http://www.example.org/menus-contraintes#Plat> ;
+                                                               rdfs:range <http://www.example.org/menus-contraintes#Personne> ;
+                                                               rdfs:label "est incompatible avec"@fr .
+
+
+###  http://www.example.org/menus-contraintes#estIntolérantÀ
+<http://www.example.org/menus-contraintes#estIntolérantÀ> rdf:type owl:ObjectProperty ;
+                                                          rdfs:domain <http://www.example.org/menus-contraintes#Personne> ;
+                                                          rdfs:range <http://www.example.org/menus-contraintes#Allergène> ;
+                                                          rdfs:comment "Intolérance (ex. lactose), distincte d'une allergie."@fr ;
+                                                          rdfs:label "est intolérant à"@fr .
+
+
+###  http://www.example.org/menus-contraintes#exclutIngrédient
+<http://www.example.org/menus-contraintes#exclutIngrédient> rdf:type owl:ObjectProperty ;
+                                                            rdfs:domain <http://www.example.org/menus-contraintes#Personne> ;
+                                                            rdfs:range <http://www.example.org/menus-contraintes#Ingrédient> ;
+                                                            rdfs:label "exclut l'ingrédient"@fr .
+
+
+###  http://www.example.org/menus-contraintes#peutContenirTraces
+<http://www.example.org/menus-contraintes#peutContenirTraces> rdf:type owl:ObjectProperty ;
+                                                              rdfs:domain <http://www.example.org/menus-contraintes#Plat> ;
+                                                              rdfs:range <http://www.example.org/menus-contraintes#Allergène> ;
+                                                              rdfs:comment "Mention d'étiquetage « peut contenir des traces de »."@fr ;
+                                                              rdfs:label "peut contenir des traces de"@fr .
+
+
+###  http://www.example.org/menus-contraintes#suitRégime
+<http://www.example.org/menus-contraintes#suitRégime> rdf:type owl:ObjectProperty ;
+                                                      rdfs:domain <http://www.example.org/menus-contraintes#Personne> ;
+                                                      rdfs:range <http://www.example.org/menus-contraintes#Régime> ;
+                                                      rdfs:label "suit le régime"@fr .
+
+
+###  http://www.example.org/menus-contraintes#verificationNecessairePour
+<http://www.example.org/menus-contraintes#verificationNecessairePour> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:domain <http://www.example.org/menus-contraintes#Plat> ;
+                                                                      rdfs:range <http://www.example.org/menus-contraintes#Personne> ;
+                                                                      rdfs:comment "R12 : vérifier avant de conclure à la compatibilité."@fr ;
+                                                                      rdfs:label "vérification nécessaire pour"@fr .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.example.org/menus-contraintes#Allergène
+<http://www.example.org/menus-contraintes#Allergène> rdf:type owl:Class ;
+                                                     rdfs:subClassOf owl:Thing ;
+                                                     rdfs:label "Allergène"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Ingrédient
+<http://www.example.org/menus-contraintes#Ingrédient> rdf:type owl:Class ;
+                                                      rdfs:subClassOf owl:Thing ;
+                                                      rdfs:label "Ingrédient"@fr .
+
+
+###  http://www.example.org/menus-contraintes#IngrédientVégétal
+<http://www.example.org/menus-contraintes#IngrédientVégétal> rdf:type owl:Class ;
+                                                             rdfs:subClassOf <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                                             owl:Thing ;
+                                                             owl:disjointWith <http://www.example.org/menus-contraintes#ProduitAnimal> ;
+                                                             rdfs:label "Ingrédient végétal"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Oeuf
+<http://www.example.org/menus-contraintes#Oeuf> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                                <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                                owl:Thing ;
+                                                rdfs:label "Œuf"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Personne
+<http://www.example.org/menus-contraintes#Personne> rdf:type owl:Class ;
+                                                    rdfs:subClassOf owl:Thing ;
+                                                    rdfs:label "Personne"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Plat
+<http://www.example.org/menus-contraintes#Plat> rdf:type owl:Class ;
+                                                rdfs:subClassOf owl:Thing ;
+                                                rdfs:label "Plat"@fr .
+
+
+###  http://www.example.org/menus-contraintes#PlatContenantPoisson
+<http://www.example.org/menus-contraintes#PlatContenantPoisson> rdf:type owl:Class ;
+                                                                owl:equivalentClass [ owl:intersectionOf ( <http://www.example.org/menus-contraintes#Plat>
+                                                                                                           [ rdf:type owl:Restriction ;
+                                                                                                             owl:onProperty <http://www.example.org/menus-contraintes#contient> ;
+                                                                                                             owl:someValuesFrom <http://www.example.org/menus-contraintes#Poisson>
+                                                                                                           ]
+                                                                                                         ) ;
+                                                                                      rdf:type owl:Class
+                                                                                    ] ;
+                                                                rdfs:subClassOf <http://www.example.org/menus-contraintes#Plat> ,
+                                                                                <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> ,
+                                                                                owl:Thing ;
+                                                                rdfs:comment "Définition équivalente : un plat qui contient au moins un ingrédient classé comme poisson."@fr ;
+                                                                rdfs:label "Plat contenant du poisson"@fr .
+
+
+###  http://www.example.org/menus-contraintes#PlatContenantProduitAnimal
+<http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> rdf:type owl:Class ;
+                                                                      owl:equivalentClass [ owl:intersectionOf ( <http://www.example.org/menus-contraintes#Plat>
+                                                                                                                 [ rdf:type owl:Restriction ;
+                                                                                                                   owl:onProperty <http://www.example.org/menus-contraintes#contient> ;
+                                                                                                                   owl:someValuesFrom <http://www.example.org/menus-contraintes#ProduitAnimal>
+                                                                                                                 ]
+                                                                                                               ) ;
+                                                                                            rdf:type owl:Class
+                                                                                          ] ;
+                                                                      rdfs:subClassOf <http://www.example.org/menus-contraintes#Plat> ,
+                                                                                      owl:Thing ,
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty <http://www.example.org/menus-contraintes#contient> ;
+                                                                                        owl:someValuesFrom <http://www.example.org/menus-contraintes#ProduitAnimal>
+                                                                                      ] ;
+                                                                      rdfs:comment "Définition équivalente : un plat qui contient au moins un produit animal. Le raisonneur doit classer automatiquement les plats satisfaisant la définition."@fr ;
+                                                                      rdfs:label "Plat contenant un produit d'origine animale"@fr .
+
+
+###  http://www.example.org/menus-contraintes#PlatContenantViande
+<http://www.example.org/menus-contraintes#PlatContenantViande> rdf:type owl:Class ;
+                                                               owl:equivalentClass [ owl:intersectionOf ( <http://www.example.org/menus-contraintes#Plat>
+                                                                                                          [ rdf:type owl:Restriction ;
+                                                                                                            owl:onProperty <http://www.example.org/menus-contraintes#contient> ;
+                                                                                                            owl:someValuesFrom <http://www.example.org/menus-contraintes#Viande>
+                                                                                                          ]
+                                                                                                        ) ;
+                                                                                     rdf:type owl:Class
+                                                                                   ] ;
+                                                               rdfs:subClassOf <http://www.example.org/menus-contraintes#Plat> ,
+                                                                               <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> ,
+                                                                               owl:Thing ;
+                                                               rdfs:comment "Définition équivalente : un plat qui contient au moins un ingrédient classé comme viande."@fr ;
+                                                               rdfs:label "Plat contenant de la viande"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Poisson
+<http://www.example.org/menus-contraintes#Poisson> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                                   <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                                   owl:Thing ;
+                                                   rdfs:label "Poisson"@fr .
+
+
+###  http://www.example.org/menus-contraintes#ProduitAnimal
+<http://www.example.org/menus-contraintes#ProduitAnimal> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                                         owl:Thing ;
+                                                         rdfs:label "Produit d'origine animale"@fr .
+
+
+###  http://www.example.org/menus-contraintes#ProduitLaitier
+<http://www.example.org/menus-contraintes#ProduitLaitier> rdf:type owl:Class ;
+                                                          rdfs:subClassOf <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                                          <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                                          owl:Thing ;
+                                                          rdfs:label "Produit laitier"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Régime
+<http://www.example.org/menus-contraintes#Régime> rdf:type owl:Class ;
+                                                  rdfs:subClassOf owl:Thing ;
+                                                  rdfs:label "Régime"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Viande
+<http://www.example.org/menus-contraintes#Viande> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                                  <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                                  owl:Thing ;
+                                                  rdfs:label "Viande"@fr .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.example.org/menus-contraintes#Alice
+<http://www.example.org/menus-contraintes#Alice> rdf:type owl:NamedIndividual ,
+                                                          <http://www.example.org/menus-contraintes#Personne> ,
+                                                          owl:Thing ;
+                                                 <http://www.example.org/menus-contraintes#estAllergiqueÀ> <http://www.example.org/menus-contraintes#Allergène_Lait> ;
+                                                 rdfs:label "Alice (allergique au lait)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Arachide
+<http://www.example.org/menus-contraintes#Allergène_Arachide> rdf:type owl:NamedIndividual ,
+                                                                       <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                       owl:Thing ;
+                                                              rdfs:label "Arachides"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Celeri
+<http://www.example.org/menus-contraintes#Allergène_Celeri> rdf:type owl:NamedIndividual ,
+                                                                     <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                     owl:Thing ;
+                                                            rdfs:label "Céleri"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Crustaces
+<http://www.example.org/menus-contraintes#Allergène_Crustaces> rdf:type owl:NamedIndividual ,
+                                                                        <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                        owl:Thing ;
+                                                               rdfs:label "Crustacés"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_FruitsACoque
+<http://www.example.org/menus-contraintes#Allergène_FruitsACoque> rdf:type owl:NamedIndividual ,
+                                                                           <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                           owl:Thing ;
+                                                                  rdfs:label "Fruits à coque"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Gluten
+<http://www.example.org/menus-contraintes#Allergène_Gluten> rdf:type owl:NamedIndividual ,
+                                                                     <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                     owl:Thing ;
+                                                            rdfs:label "Gluten (céréales)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Lactose
+<http://www.example.org/menus-contraintes#Allergène_Lactose> rdf:type owl:NamedIndividual ,
+                                                                      <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                      owl:Thing ;
+                                                             rdfs:label "Lactose"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Lait
+<http://www.example.org/menus-contraintes#Allergène_Lait> rdf:type owl:NamedIndividual ,
+                                                                   <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                   owl:Thing ;
+                                                          rdfs:label "Lait"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Lupin
+<http://www.example.org/menus-contraintes#Allergène_Lupin> rdf:type owl:NamedIndividual ,
+                                                                    <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                    owl:Thing ;
+                                                           rdfs:label "Lupin"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Mollusques
+<http://www.example.org/menus-contraintes#Allergène_Mollusques> rdf:type owl:NamedIndividual ,
+                                                                         <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                         owl:Thing ;
+                                                                rdfs:label "Mollusques"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Moutarde
+<http://www.example.org/menus-contraintes#Allergène_Moutarde> rdf:type owl:NamedIndividual ,
+                                                                       <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                       owl:Thing ;
+                                                              rdfs:label "Moutarde"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Oeufs
+<http://www.example.org/menus-contraintes#Allergène_Oeufs> rdf:type owl:NamedIndividual ,
+                                                                    <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                    owl:Thing ;
+                                                           rdfs:label "Œufs"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Poissons
+<http://www.example.org/menus-contraintes#Allergène_Poissons> rdf:type owl:NamedIndividual ,
+                                                                       <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                       owl:Thing ;
+                                                              rdfs:label "Poissons"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Sesame
+<http://www.example.org/menus-contraintes#Allergène_Sesame> rdf:type owl:NamedIndividual ,
+                                                                     <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                     owl:Thing ;
+                                                            rdfs:label "Sésame"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Soja
+<http://www.example.org/menus-contraintes#Allergène_Soja> rdf:type owl:NamedIndividual ,
+                                                                   <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                   owl:Thing ;
+                                                          rdfs:label "Soja"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Allergène_Sulfites
+<http://www.example.org/menus-contraintes#Allergène_Sulfites> rdf:type owl:NamedIndividual ,
+                                                                       <http://www.example.org/menus-contraintes#Allergène> ,
+                                                                       owl:Thing ;
+                                                              rdfs:label "Sulfites"@fr .
+
+
+###  http://www.example.org/menus-contraintes#BarreChocolat
+<http://www.example.org/menus-contraintes#BarreChocolat> rdf:type owl:NamedIndividual ,
+                                                                  <http://www.example.org/menus-contraintes#Plat> ,
+                                                                  <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> ,
+                                                                  owl:Thing ;
+                                                         <http://www.example.org/menus-contraintes#compatibiliteNonValidee> <http://www.example.org/menus-contraintes#Farid> ;
+                                                         <http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#LaitEntier> ;
+                                                         <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Lactose> ,
+                                                                                                                      <http://www.example.org/menus-contraintes#Allergène_Lait> ;
+                                                         <http://www.example.org/menus-contraintes#doitSignalerA> <http://www.example.org/menus-contraintes#Emma> ;
+                                                         <http://www.example.org/menus-contraintes#estIncompatibleAvec> <http://www.example.org/menus-contraintes#Alice> ,
+                                                                                                                        <http://www.example.org/menus-contraintes#Chloe> ;
+                                                         <http://www.example.org/menus-contraintes#peutContenirTraces> <http://www.example.org/menus-contraintes#Allergène_Arachide> ;
+                                                         <http://www.example.org/menus-contraintes#verificationNecessairePour> <http://www.example.org/menus-contraintes#Farid> ;
+                                                         rdfs:label "Barre chocolatée (traces)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Beurre
+<http://www.example.org/menus-contraintes#Beurre> rdf:type owl:NamedIndividual ,
+                                                           <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                           <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                           <http://www.example.org/menus-contraintes#ProduitLaitier> ,
+                                                           owl:Thing ;
+                                                  <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Lactose> ,
+                                                                                                               <http://www.example.org/menus-contraintes#Allergène_Lait> ;
+                                                  rdfs:label "Beurre"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Bob
+<http://www.example.org/menus-contraintes#Bob> rdf:type owl:NamedIndividual ,
+                                                        <http://www.example.org/menus-contraintes#Personne> ,
+                                                        owl:Thing ;
+                                               <http://www.example.org/menus-contraintes#suitRégime> <http://www.example.org/menus-contraintes#Régime_Vegetarien> ;
+                                               rdfs:label "Bob (végétarien)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Chloe
+<http://www.example.org/menus-contraintes#Chloe> rdf:type owl:NamedIndividual ,
+                                                          <http://www.example.org/menus-contraintes#Personne> ,
+                                                          owl:Thing ;
+                                                 <http://www.example.org/menus-contraintes#suitRégime> <http://www.example.org/menus-contraintes#Régime_Vegetalien> ;
+                                                 rdfs:label "Chloé (végétalienne)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#David
+<http://www.example.org/menus-contraintes#David> rdf:type owl:NamedIndividual ,
+                                                          <http://www.example.org/menus-contraintes#Personne> ,
+                                                          owl:Thing ;
+                                                 <http://www.example.org/menus-contraintes#suitRégime> <http://www.example.org/menus-contraintes#Régime_SansGluten> ;
+                                                 rdfs:label "David (sans gluten)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Emma
+<http://www.example.org/menus-contraintes#Emma> rdf:type owl:NamedIndividual ,
+                                                         <http://www.example.org/menus-contraintes#Personne> ,
+                                                         owl:Thing ;
+                                                <http://www.example.org/menus-contraintes#estIntolérantÀ> <http://www.example.org/menus-contraintes#Allergène_Lactose> ;
+                                                <http://www.example.org/menus-contraintes#suitRégime> <http://www.example.org/menus-contraintes#Régime_Pescetarien> ;
+                                                rdfs:label "Emma (pescétarienne, intolérante au lactose)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Farid
+<http://www.example.org/menus-contraintes#Farid> rdf:type owl:NamedIndividual ,
+                                                          <http://www.example.org/menus-contraintes#Personne> ,
+                                                          owl:Thing ;
+                                                 <http://www.example.org/menus-contraintes#estAllergiqueÀ> <http://www.example.org/menus-contraintes#Allergène_Arachide> ;
+                                                 <http://www.example.org/menus-contraintes#exclutIngrédient> <http://www.example.org/menus-contraintes#Tomate> ;
+                                                 rdfs:label "Farid (allergique à l'arachide, exclut la tomate)"@fr .
+
+
+###  http://www.example.org/menus-contraintes#FarineBle
+<http://www.example.org/menus-contraintes#FarineBle> rdf:type owl:NamedIndividual ,
+                                                              <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                              <http://www.example.org/menus-contraintes#IngrédientVégétal> ,
+                                                              owl:Thing ;
+                                                     <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Gluten> ;
+                                                     rdfs:label "Farine de blé"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Gratin
+<http://www.example.org/menus-contraintes#Gratin> rdf:type owl:NamedIndividual ,
+                                                           <http://www.example.org/menus-contraintes#Plat> ,
+                                                           <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> ,
+                                                           owl:Thing ;
+                                                  <http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#FarineBle> ,
+                                                                                                      <http://www.example.org/menus-contraintes#LaitEntier> ,
+                                                                                                      <http://www.example.org/menus-contraintes#SauceBechamel> ;
+                                                  <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Gluten> ,
+                                                                                                               <http://www.example.org/menus-contraintes#Allergène_Lactose> ,
+                                                                                                               <http://www.example.org/menus-contraintes#Allergène_Lait> ;
+                                                  <http://www.example.org/menus-contraintes#doitSignalerA> <http://www.example.org/menus-contraintes#Emma> ;
+                                                  <http://www.example.org/menus-contraintes#estIncompatibleAvec> <http://www.example.org/menus-contraintes#Alice> ,
+                                                                                                                 <http://www.example.org/menus-contraintes#Chloe> ,
+                                                                                                                 <http://www.example.org/menus-contraintes#David> ;
+                                                  rdfs:label "Gratin de pommes de terre"@fr .
+
+
+###  http://www.example.org/menus-contraintes#LaitEntier
+<http://www.example.org/menus-contraintes#LaitEntier> rdf:type owl:NamedIndividual ,
+                                                               <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                               <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                               <http://www.example.org/menus-contraintes#ProduitLaitier> ,
+                                                               owl:Thing ;
+                                                      <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Lactose> ,
+                                                                                                                   <http://www.example.org/menus-contraintes#Allergène_Lait> ;
+                                                      rdfs:label "Lait entier"@fr .
+
+
+###  http://www.example.org/menus-contraintes#OeufEntier
+<http://www.example.org/menus-contraintes#OeufEntier> rdf:type owl:NamedIndividual ,
+                                                               <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                               <http://www.example.org/menus-contraintes#Oeuf> ,
+                                                               <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                               owl:Thing ;
+                                                      <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Oeufs> ;
+                                                      rdfs:label "Œuf"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Omelette
+<http://www.example.org/menus-contraintes#Omelette> rdf:type owl:NamedIndividual ,
+                                                             <http://www.example.org/menus-contraintes#Plat> ,
+                                                             <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> ,
+                                                             owl:Thing ;
+                                                    <http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#Beurre> ,
+                                                                                                        <http://www.example.org/menus-contraintes#OeufEntier> ;
+                                                    <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Lactose> ,
+                                                                                                                 <http://www.example.org/menus-contraintes#Allergène_Lait> ,
+                                                                                                                 <http://www.example.org/menus-contraintes#Allergène_Oeufs> ;
+                                                    <http://www.example.org/menus-contraintes#doitSignalerA> <http://www.example.org/menus-contraintes#Emma> ;
+                                                    <http://www.example.org/menus-contraintes#estIncompatibleAvec> <http://www.example.org/menus-contraintes#Alice> ,
+                                                                                                                   <http://www.example.org/menus-contraintes#Chloe> ;
+                                                    rdfs:label "Omelette au beurre"@fr .
+
+
+###  http://www.example.org/menus-contraintes#PatesBle
+<http://www.example.org/menus-contraintes#PatesBle> rdf:type owl:NamedIndividual ,
+                                                             <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                             <http://www.example.org/menus-contraintes#IngrédientVégétal> ,
+                                                             owl:Thing ;
+                                                    <http://www.example.org/menus-contraintes#aPourSousIngrédient> <http://www.example.org/menus-contraintes#FarineBle> ;
+                                                    <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Gluten> ;
+                                                    rdfs:label "Pâtes de blé"@fr .
+
+
+###  http://www.example.org/menus-contraintes#PatesSaumon
+<http://www.example.org/menus-contraintes#PatesSaumon> rdf:type owl:NamedIndividual ,
+                                                                <http://www.example.org/menus-contraintes#Plat> ,
+                                                                <http://www.example.org/menus-contraintes#PlatContenantPoisson> ,
+                                                                <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> ,
+                                                                owl:Thing ;
+                                                       <http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#FarineBle> ,
+                                                                                                           <http://www.example.org/menus-contraintes#PatesBle> ,
+                                                                                                           <http://www.example.org/menus-contraintes#Saumon> ;
+                                                       <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Gluten> ,
+                                                                                                                    <http://www.example.org/menus-contraintes#Allergène_Poissons> ;
+                                                       <http://www.example.org/menus-contraintes#estIncompatibleAvec> <http://www.example.org/menus-contraintes#Bob> ,
+                                                                                                                      <http://www.example.org/menus-contraintes#Chloe> ,
+                                                                                                                      <http://www.example.org/menus-contraintes#David> ;
+                                                       rdfs:label "Pâtes au saumon"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Poulet
+<http://www.example.org/menus-contraintes#Poulet> rdf:type owl:NamedIndividual ,
+                                                           <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                           <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                           <http://www.example.org/menus-contraintes#Viande> ,
+                                                           owl:Thing ;
+                                                  rdfs:label "Poulet"@fr .
+
+
+###  http://www.example.org/menus-contraintes#PouletRoti
+<http://www.example.org/menus-contraintes#PouletRoti> rdf:type owl:NamedIndividual ,
+                                                               <http://www.example.org/menus-contraintes#Plat> ,
+                                                               <http://www.example.org/menus-contraintes#PlatContenantProduitAnimal> ,
+                                                               <http://www.example.org/menus-contraintes#PlatContenantViande> ,
+                                                               owl:Thing ;
+                                                      <http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#Poulet> ;
+                                                      <http://www.example.org/menus-contraintes#estIncompatibleAvec> <http://www.example.org/menus-contraintes#Bob> ,
+                                                                                                                     <http://www.example.org/menus-contraintes#Chloe> ,
+                                                                                                                     <http://www.example.org/menus-contraintes#Emma> ;
+                                                      rdfs:label "Poulet rôti"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Régime_Pescetarien
+<http://www.example.org/menus-contraintes#Régime_Pescetarien> rdf:type owl:NamedIndividual ,
+                                                                       <http://www.example.org/menus-contraintes#Régime> ,
+                                                                       owl:Thing ;
+                                                              rdfs:label "Pescétarien"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Régime_SansGluten
+<http://www.example.org/menus-contraintes#Régime_SansGluten> rdf:type owl:NamedIndividual ,
+                                                                      <http://www.example.org/menus-contraintes#Régime> ,
+                                                                      owl:Thing ;
+                                                             rdfs:label "Sans gluten"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Régime_Vegetalien
+<http://www.example.org/menus-contraintes#Régime_Vegetalien> rdf:type owl:NamedIndividual ,
+                                                                      <http://www.example.org/menus-contraintes#Régime> ,
+                                                                      owl:Thing ;
+                                                             rdfs:label "Végétalien"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Régime_Vegetarien
+<http://www.example.org/menus-contraintes#Régime_Vegetarien> rdf:type owl:NamedIndividual ,
+                                                                      <http://www.example.org/menus-contraintes#Régime> ,
+                                                                      owl:Thing ;
+                                                             rdfs:label "Végétarien"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Salade
+<http://www.example.org/menus-contraintes#Salade> rdf:type owl:NamedIndividual ,
+                                                           <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                           <http://www.example.org/menus-contraintes#IngrédientVégétal> ,
+                                                           owl:Thing ;
+                                                  rdfs:label "Salade verte"@fr .
+
+
+###  http://www.example.org/menus-contraintes#SaladeTomate
+<http://www.example.org/menus-contraintes#SaladeTomate> rdf:type owl:NamedIndividual ,
+                                                                 <http://www.example.org/menus-contraintes#Plat> ,
+                                                                 owl:Thing ;
+                                                        <http://www.example.org/menus-contraintes#contient> <http://www.example.org/menus-contraintes#Salade> ,
+                                                                                                            <http://www.example.org/menus-contraintes#Tomate> ;
+                                                        <http://www.example.org/menus-contraintes#estIncompatibleAvec> <http://www.example.org/menus-contraintes#Farid> ;
+                                                        rdfs:label "Salade de tomates"@fr .
+
+
+###  http://www.example.org/menus-contraintes#SauceBechamel
+<http://www.example.org/menus-contraintes#SauceBechamel> rdf:type owl:NamedIndividual ,
+                                                                  <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                                  owl:Thing ;
+                                                         <http://www.example.org/menus-contraintes#aPourSousIngrédient> <http://www.example.org/menus-contraintes#FarineBle> ,
+                                                                                                                        <http://www.example.org/menus-contraintes#LaitEntier> ;
+                                                         <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Gluten> ,
+                                                                                                                      <http://www.example.org/menus-contraintes#Allergène_Lactose> ,
+                                                                                                                      <http://www.example.org/menus-contraintes#Allergène_Lait> ;
+                                                         rdfs:label "Sauce béchamel"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Saumon
+<http://www.example.org/menus-contraintes#Saumon> rdf:type owl:NamedIndividual ,
+                                                           <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                           <http://www.example.org/menus-contraintes#Poisson> ,
+                                                           <http://www.example.org/menus-contraintes#ProduitAnimal> ,
+                                                           owl:Thing ;
+                                                  <http://www.example.org/menus-contraintes#contientAllergène> <http://www.example.org/menus-contraintes#Allergène_Poissons> ;
+                                                  rdfs:label "Saumon"@fr .
+
+
+###  http://www.example.org/menus-contraintes#Tomate
+<http://www.example.org/menus-contraintes#Tomate> rdf:type owl:NamedIndividual ,
+                                                           <http://www.example.org/menus-contraintes#Ingrédient> ,
+                                                           <http://www.example.org/menus-contraintes#IngrédientVégétal> ,
+                                                           owl:Thing ;
+                                                  rdfs:label "Tomate"@fr .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://www.example.org/menus-contraintes#Allergène>
+                <http://www.example.org/menus-contraintes#Ingrédient>
+                <http://www.example.org/menus-contraintes#Personne>
+                <http://www.example.org/menus-contraintes#Plat>
+                <http://www.example.org/menus-contraintes#Régime>
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( <http://www.example.org/menus-contraintes#Allergène_Arachide>
+                        <http://www.example.org/menus-contraintes#Allergène_Celeri>
+                        <http://www.example.org/menus-contraintes#Allergène_Crustaces>
+                        <http://www.example.org/menus-contraintes#Allergène_FruitsACoque>
+                        <http://www.example.org/menus-contraintes#Allergène_Gluten>
+                        <http://www.example.org/menus-contraintes#Allergène_Lactose>
+                        <http://www.example.org/menus-contraintes#Allergène_Lait>
+                        <http://www.example.org/menus-contraintes#Allergène_Lupin>
+                        <http://www.example.org/menus-contraintes#Allergène_Mollusques>
+                        <http://www.example.org/menus-contraintes#Allergène_Moutarde>
+                        <http://www.example.org/menus-contraintes#Allergène_Oeufs>
+                        <http://www.example.org/menus-contraintes#Allergène_Poissons>
+                        <http://www.example.org/menus-contraintes#Allergène_Sesame>
+                        <http://www.example.org/menus-contraintes#Allergène_Soja>
+                        <http://www.example.org/menus-contraintes#Allergène_Sulfites>
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( <http://www.example.org/menus-contraintes#Régime_Pescetarien>
+                        <http://www.example.org/menus-contraintes#Régime_SansGluten>
+                        <http://www.example.org/menus-contraintes#Régime_Vegetalien>
+                        <http://www.example.org/menus-contraintes#Régime_Vegetarien>
+                      )
+] .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+<urn:swrl#i> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl#s> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl#a> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl#p> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl#x> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ rdfs:comment "Si un plat contient un ingrédient explicitement exclu par une personne, le plat est incompatible avec elle."@fr ;
+   rdfs:label "R4" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#exclutIngrédient> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIncompatibleAvec> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Si une personne est allergique à un allergène présent dans un plat, le plat est incompatible avec elle."@fr ;
+   rdfs:label "R3" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contientAllergène> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estAllergiqueÀ> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIncompatibleAvec> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Plat avec gluten → incompatible avec une personne suivant un régime sans gluten."@fr ;
+   rdfs:label "R8" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contientAllergène> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Allergène_Gluten>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#suitRégime> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Régime_SansGluten>
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIncompatibleAvec> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Personne intolérante au lactose et plat avec lactose → présence de lactose à signaler."@fr ;
+   rdfs:label "R10" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIntolérantÀ> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Allergène_Lactose>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contientAllergène> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Allergène_Lactose>
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#doitSignalerA> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Traces possibles d'un allergène auquel la personne est allergique → compatibilité non validée."@fr ;
+   rdfs:label "R11" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#peutContenirTraces> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estAllergiqueÀ> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#compatibiliteNonValidee> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Traces possibles d'un allergène auquel la personne est allergique → vérification nécessaire avant de conclure."@fr ;
+   rdfs:label "R12" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#peutContenirTraces> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estAllergiqueÀ> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#verificationNecessairePour> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Règle auxiliaire : si un plat contient un ingrédient composé, il contient aussi ses sous-ingrédients (nécessaire pour que R4 à R9 voient les sous-ingrédients)."@fr ;
+   rdfs:label "R0" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#aPourSousIngrédient> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#s>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#s>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Si un plat contient un ingrédient porteur d'un allergène, le plat contient cet allergène."@fr ;
+   rdfs:label "R2" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contientAllergène> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contientAllergène> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Si un sous-ingrédient contient un allergène, l'ingrédient qui le contient est porteur de cet allergène."@fr ;
+   rdfs:label "R1" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Ingrédient> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#aPourSousIngrédient> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#s>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contientAllergène> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#s> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contientAllergène> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#a>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Plat avec poisson → incompatible avec une personne végétarienne."@fr ;
+   rdfs:label "R6" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Poisson> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#suitRégime> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Régime_Vegetarien>
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIncompatibleAvec> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Plat avec produit d'origine animale → incompatible avec une personne végétalienne."@fr ;
+   rdfs:label "R7" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#ProduitAnimal> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#suitRégime> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Régime_Vegetalien>
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIncompatibleAvec> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Personne pescétarienne et plat avec viande → incompatible."@fr ;
+   rdfs:label "R9" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#suitRégime> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Régime_Pescetarien>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Viande> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i>
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIncompatibleAvec> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ rdfs:comment "Plat avec viande → incompatible avec une personne végétarienne."@fr ;
+   rdfs:label "R5" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Plat> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Personne> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#contient> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#i>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/menus-contraintes#Viande> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#i>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#suitRégime> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#x> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.example.org/menus-contraintes#Régime_Vegetarien>
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/menus-contraintes#estIncompatibleAvec> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl#x>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

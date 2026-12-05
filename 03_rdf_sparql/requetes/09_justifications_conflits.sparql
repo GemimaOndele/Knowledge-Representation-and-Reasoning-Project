@@ -1,0 +1,11 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+SELECT DISTINCT ?plat ?personne ?motif WHERE {
+  ?plat a :Plat ; :estIncompatibleAvec ?personne .
+  { ?plat :contientAllergène ?a . ?personne :estAllergiqueÀ ?a . BIND(CONCAT("allergie: ", STRAFTER(STR(?a), "#")) AS ?motif) }
+  UNION { ?plat :contient ?i . ?personne :exclutIngrédient ?i . BIND(CONCAT("exclusion: ", STRAFTER(STR(?i), "#")) AS ?motif) }
+  UNION { ?plat a :PlatContenantViande . ?personne :suitRégime :Régime_Vegetarien . BIND("vegetarien: viande" AS ?motif) }
+  UNION { ?plat a :PlatContenantPoisson . ?personne :suitRégime :Régime_Vegetarien . BIND("vegetarien: poisson" AS ?motif) }
+  UNION { ?plat a :PlatContenantProduitAnimal . ?personne :suitRégime :Régime_Vegetalien . BIND("vegetalien: produit animal" AS ?motif) }
+  UNION { ?plat :contientAllergène :Allergène_Gluten . ?personne :suitRégime :Régime_SansGluten . BIND("sans gluten: gluten" AS ?motif) }
+  UNION { ?plat a :PlatContenantViande . ?personne :suitRégime :Régime_Pescetarien . BIND("pescetarien: viande" AS ?motif) }
+} ORDER BY ?plat ?personne ?motif

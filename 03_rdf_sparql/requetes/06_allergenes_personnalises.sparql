@@ -1,0 +1,5 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+SELECT DISTINCT ?plat ?personne ?allergene WHERE {
+  ?plat a :Plat ; :contientAllergène ?allergene .
+  ?personne a :Personne ; :estAllergiqueÀ ?allergene .
+} ORDER BY ?plat ?personne ?allergene

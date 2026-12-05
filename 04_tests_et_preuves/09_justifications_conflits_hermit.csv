@@ -1,0 +1,15 @@
+plat,personne,motif
+http://www.example.org/menus-contraintes#BarreChocolat,http://www.example.org/menus-contraintes#Alice,allergie: Allergène_Lait
+http://www.example.org/menus-contraintes#BarreChocolat,http://www.example.org/menus-contraintes#Chloe,vegetalien: produit animal
+http://www.example.org/menus-contraintes#Gratin,http://www.example.org/menus-contraintes#Alice,allergie: Allergène_Lait
+http://www.example.org/menus-contraintes#Gratin,http://www.example.org/menus-contraintes#Chloe,vegetalien: produit animal
+http://www.example.org/menus-contraintes#Gratin,http://www.example.org/menus-contraintes#David,sans gluten: gluten
+http://www.example.org/menus-contraintes#Omelette,http://www.example.org/menus-contraintes#Alice,allergie: Allergène_Lait
+http://www.example.org/menus-contraintes#Omelette,http://www.example.org/menus-contraintes#Chloe,vegetalien: produit animal
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#Bob,vegetarien: poisson
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#Chloe,vegetalien: produit animal
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#David,sans gluten: gluten
+http://www.example.org/menus-contraintes#PouletRoti,http://www.example.org/menus-contraintes#Bob,vegetarien: viande
+http://www.example.org/menus-contraintes#PouletRoti,http://www.example.org/menus-contraintes#Chloe,vegetalien: produit animal
+http://www.example.org/menus-contraintes#PouletRoti,http://www.example.org/menus-contraintes#Emma,pescetarien: viande
+http://www.example.org/menus-contraintes#SaladeTomate,http://www.example.org/menus-contraintes#Farid,exclusion: Tomate

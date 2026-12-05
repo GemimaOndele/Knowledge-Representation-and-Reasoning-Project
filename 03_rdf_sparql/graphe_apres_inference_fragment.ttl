@@ -1,0 +1,781 @@
+@prefix ns1: <http://www.w3.org/2003/11/swrl#> .
+@prefix ns2: <http://www.example.org/menus-contraintes#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.example.org/menus-contraintes> a owl:Ontology ;
+    rdfs:label "Menus et contraintes alimentaires"@fr ;
+    rdfs:comment "Groupe G9 — Gemima ONDELE POUROU ; Omar KRARTI ; Elias CREMNITER ; Yaye Aminata DIAGNE. Rendu 5 : OWL, hiérarchie, classes définies et inférences. OWL travaille en monde ouvert : une absence d'information ne prouve pas l'absence d'allergène."@fr,
+        "Ontologie du projet KRR, groupe G9, sujet 7 : composition des plats et compatibilité avec allergies, exclusions et régimes. Principe : « non renseigné » ≠ « absent » (hypothèse du monde ouvert, aucune absence n'est déduite d'une absence d'information)."@fr ;
+    rdfs:seeAlso <https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-des-denrees-alimentaires-les-regles-connaitre>,
+        <https://www.sante.fr/allergenes-alimentaires> .
+
+ns2:Alice a ns2:Personne,
+        owl:NamedIndividual ;
+    rdfs:label "Alice (allergique au lait)"@fr ;
+    ns2:estAllergiqueÀ ns2:Allergène_Lait .
+
+ns2:BarreChocolat a _:Nb4c7ee507d344c20ad165589cae7f2e7,
+        ns2:Plat,
+        ns2:PlatContenantProduitAnimal,
+        owl:NamedIndividual ;
+    rdfs:label "Barre chocolatée (traces)"@fr ;
+    ns2:contient ns2:LaitEntier ;
+    ns2:peutContenirTraces ns2:Allergène_Arachide .
+
+ns2:Bob a ns2:Personne,
+        owl:NamedIndividual ;
+    rdfs:label "Bob (végétarien)"@fr ;
+    ns2:suitRégime ns2:Régime_Vegetarien .
+
+ns2:Chloe a ns2:Personne,
+        owl:NamedIndividual ;
+    rdfs:label "Chloé (végétalienne)"@fr ;
+    ns2:suitRégime ns2:Régime_Vegetalien .
+
+ns2:David a ns2:Personne,
+        owl:NamedIndividual ;
+    rdfs:label "David (sans gluten)"@fr ;
+    ns2:suitRégime ns2:Régime_SansGluten .
+
+ns2:Emma a ns2:Personne,
+        owl:NamedIndividual ;
+    rdfs:label "Emma (pescétarienne, intolérante au lactose)"@fr ;
+    ns2:estIntolérantÀ ns2:Allergène_Lactose ;
+    ns2:suitRégime ns2:Régime_Pescetarien .
+
+ns2:Farid a ns2:Personne,
+        owl:NamedIndividual ;
+    rdfs:label "Farid (allergique à l'arachide, exclut la tomate)"@fr ;
+    ns2:estAllergiqueÀ ns2:Allergène_Arachide ;
+    ns2:exclutIngrédient ns2:Tomate .
+
+ns2:Gratin a _:Nb4c7ee507d344c20ad165589cae7f2e7,
+        ns2:Plat,
+        ns2:PlatContenantProduitAnimal,
+        owl:NamedIndividual ;
+    rdfs:label "Gratin de pommes de terre"@fr ;
+    ns2:contient ns2:FarineBle,
+        ns2:LaitEntier,
+        ns2:SauceBechamel .
+
+ns2:Omelette a _:Nb4c7ee507d344c20ad165589cae7f2e7,
+        ns2:Plat,
+        ns2:PlatContenantProduitAnimal,
+        owl:NamedIndividual ;
+    rdfs:label "Omelette au beurre"@fr ;
+    ns2:contient ns2:Beurre,
+        ns2:OeufEntier .
+
+ns2:PatesSaumon a _:Nb4c7ee507d344c20ad165589cae7f2e7,
+        ns2:Plat,
+        ns2:PlatContenantPoisson,
+        ns2:PlatContenantProduitAnimal,
+        owl:NamedIndividual ;
+    rdfs:label "Pâtes au saumon"@fr ;
+    ns2:contient ns2:FarineBle,
+        ns2:PatesBle,
+        ns2:Saumon .
+
+ns2:PouletRoti a _:Nb4c7ee507d344c20ad165589cae7f2e7,
+        ns2:Plat,
+        ns2:PlatContenantProduitAnimal,
+        ns2:PlatContenantViande,
+        owl:NamedIndividual ;
+    rdfs:label "Poulet rôti"@fr ;
+    ns2:contient ns2:Poulet .
+
+ns2:R0 a ns1:Imp ;
+    rdfs:label "R0" ;
+    rdfs:comment "Règle auxiliaire : si un plat contient un ingrédient composé, il contient aussi ses sous-ingrédients (nécessaire pour que R4 à R9 voient les sous-ingrédients)."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 <urn:swrl#p> ;
+                            ns1:argument2 <urn:swrl#i> ;
+                            ns1:propertyPredicate ns2:contient ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#i> ;
+                                    ns1:argument2 <urn:swrl#s> ;
+                                    ns1:propertyPredicate ns2:aPourSousIngrédient ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#s> ;
+                    ns1:propertyPredicate ns2:contient ] ;
+            rdf:rest () ] .
+
+ns2:R1 a ns1:Imp ;
+    rdfs:label "R1" ;
+    rdfs:comment "Si un sous-ingrédient contient un allergène, l'ingrédient qui le contient est porteur de cet allergène."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#i> ;
+                    ns1:classPredicate ns2:Ingrédient ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 <urn:swrl#i> ;
+                            ns1:argument2 <urn:swrl#s> ;
+                            ns1:propertyPredicate ns2:aPourSousIngrédient ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#s> ;
+                                    ns1:argument2 <urn:swrl#a> ;
+                                    ns1:propertyPredicate ns2:contientAllergène ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#i> ;
+                    ns1:argument2 <urn:swrl#a> ;
+                    ns1:propertyPredicate ns2:contientAllergène ] ;
+            rdf:rest () ] .
+
+ns2:R10 a ns1:Imp ;
+    rdfs:label "R10" ;
+    rdfs:comment "Personne intolérante au lactose et plat avec lactose → présence de lactose à signaler."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#x> ;
+                                    ns1:argument2 ns2:Allergène_Lactose ;
+                                    ns1:propertyPredicate ns2:estIntolérantÀ ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 <urn:swrl#p> ;
+                                            ns1:argument2 ns2:Allergène_Lactose ;
+                                            ns1:propertyPredicate ns2:contientAllergène ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:doitSignalerA ] ;
+            rdf:rest () ] .
+
+ns2:R11 a ns1:Imp ;
+    rdfs:label "R11" ;
+    rdfs:comment "Traces possibles d'un allergène auquel la personne est allergique → compatibilité non validée."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 <urn:swrl#a> ;
+                                    ns1:propertyPredicate ns2:peutContenirTraces ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 <urn:swrl#x> ;
+                                            ns1:argument2 <urn:swrl#a> ;
+                                            ns1:propertyPredicate ns2:estAllergiqueÀ ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:compatibiliteNonValidee ] ;
+            rdf:rest () ] .
+
+ns2:R12 a ns1:Imp ;
+    rdfs:label "R12" ;
+    rdfs:comment "Traces possibles d'un allergène auquel la personne est allergique → vérification nécessaire avant de conclure."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 <urn:swrl#a> ;
+                                    ns1:propertyPredicate ns2:peutContenirTraces ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 <urn:swrl#x> ;
+                                            ns1:argument2 <urn:swrl#a> ;
+                                            ns1:propertyPredicate ns2:estAllergiqueÀ ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:verificationNecessairePour ] ;
+            rdf:rest () ] .
+
+ns2:R2 a ns1:Imp ;
+    rdfs:label "R2" ;
+    rdfs:comment "Si un plat contient un ingrédient porteur d'un allergène, le plat contient cet allergène."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 <urn:swrl#p> ;
+                            ns1:argument2 <urn:swrl#i> ;
+                            ns1:propertyPredicate ns2:contient ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#i> ;
+                                    ns1:argument2 <urn:swrl#a> ;
+                                    ns1:propertyPredicate ns2:contientAllergène ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#a> ;
+                    ns1:propertyPredicate ns2:contientAllergène ] ;
+            rdf:rest () ] .
+
+ns2:R3 a ns1:Imp ;
+    rdfs:label "R3" ;
+    rdfs:comment "Si une personne est allergique à un allergène présent dans un plat, le plat est incompatible avec elle."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 <urn:swrl#a> ;
+                                    ns1:propertyPredicate ns2:contientAllergène ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 <urn:swrl#x> ;
+                                            ns1:argument2 <urn:swrl#a> ;
+                                            ns1:propertyPredicate ns2:estAllergiqueÀ ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:estIncompatibleAvec ] ;
+            rdf:rest () ] .
+
+ns2:R4 a ns1:Imp ;
+    rdfs:label "R4" ;
+    rdfs:comment "Si un plat contient un ingrédient explicitement exclu par une personne, le plat est incompatible avec elle."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 <urn:swrl#i> ;
+                                    ns1:propertyPredicate ns2:contient ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 <urn:swrl#x> ;
+                                            ns1:argument2 <urn:swrl#i> ;
+                                            ns1:propertyPredicate ns2:exclutIngrédient ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:estIncompatibleAvec ] ;
+            rdf:rest () ] .
+
+ns2:R5 a ns1:Imp ;
+    rdfs:label "R5" ;
+    rdfs:comment "Plat avec viande → incompatible avec une personne végétarienne."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 <urn:swrl#i> ;
+                                    ns1:propertyPredicate ns2:contient ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 <urn:swrl#i> ;
+                                            ns1:classPredicate ns2:Viande ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 <urn:swrl#x> ;
+                                                    ns1:argument2 ns2:Régime_Vegetarien ;
+                                                    ns1:propertyPredicate ns2:suitRégime ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:estIncompatibleAvec ] ;
+            rdf:rest () ] .
+
+ns2:R6 a ns1:Imp ;
+    rdfs:label "R6" ;
+    rdfs:comment "Plat avec poisson → incompatible avec une personne végétarienne."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 <urn:swrl#i> ;
+                                    ns1:propertyPredicate ns2:contient ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 <urn:swrl#i> ;
+                                            ns1:classPredicate ns2:Poisson ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 <urn:swrl#x> ;
+                                                    ns1:argument2 ns2:Régime_Vegetarien ;
+                                                    ns1:propertyPredicate ns2:suitRégime ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:estIncompatibleAvec ] ;
+            rdf:rest () ] .
+
+ns2:R7 a ns1:Imp ;
+    rdfs:label "R7" ;
+    rdfs:comment "Plat avec produit d'origine animale → incompatible avec une personne végétalienne."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 <urn:swrl#i> ;
+                                    ns1:propertyPredicate ns2:contient ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 <urn:swrl#i> ;
+                                            ns1:classPredicate ns2:ProduitAnimal ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 <urn:swrl#x> ;
+                                                    ns1:argument2 ns2:Régime_Vegetalien ;
+                                                    ns1:propertyPredicate ns2:suitRégime ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:estIncompatibleAvec ] ;
+            rdf:rest () ] .
+
+ns2:R8 a ns1:Imp ;
+    rdfs:label "R8" ;
+    rdfs:comment "Plat avec gluten → incompatible avec une personne suivant un régime sans gluten."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#p> ;
+                                    ns1:argument2 ns2:Allergène_Gluten ;
+                                    ns1:propertyPredicate ns2:contientAllergène ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 <urn:swrl#x> ;
+                                            ns1:argument2 ns2:Régime_SansGluten ;
+                                            ns1:propertyPredicate ns2:suitRégime ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:estIncompatibleAvec ] ;
+            rdf:rest () ] .
+
+ns2:R9 a ns1:Imp ;
+    rdfs:label "R9" ;
+    rdfs:comment "Personne pescétarienne et plat avec viande → incompatible."@fr ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:classPredicate ns2:Plat ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 <urn:swrl#x> ;
+                            ns1:classPredicate ns2:Personne ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 <urn:swrl#x> ;
+                                    ns1:argument2 ns2:Régime_Pescetarien ;
+                                    ns1:propertyPredicate ns2:suitRégime ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 <urn:swrl#p> ;
+                                            ns1:argument2 <urn:swrl#i> ;
+                                            ns1:propertyPredicate ns2:contient ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:ClassAtom ;
+                                                    ns1:argument1 <urn:swrl#i> ;
+                                                    ns1:classPredicate ns2:Viande ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 <urn:swrl#p> ;
+                    ns1:argument2 <urn:swrl#x> ;
+                    ns1:propertyPredicate ns2:estIncompatibleAvec ] ;
+            rdf:rest () ] .
+
+ns2:SaladeTomate a ns2:Plat,
+        owl:NamedIndividual ;
+    rdfs:label "Salade de tomates"@fr ;
+    ns2:contient ns2:Salade,
+        ns2:Tomate .
+
+ns2:Allergène_Celeri a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Céleri"@fr .
+
+ns2:Allergène_Crustaces a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Crustacés"@fr .
+
+ns2:Allergène_FruitsACoque a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Fruits à coque"@fr .
+
+ns2:Allergène_Lupin a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Lupin"@fr .
+
+ns2:Allergène_Mollusques a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Mollusques"@fr .
+
+ns2:Allergène_Moutarde a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Moutarde"@fr .
+
+ns2:Allergène_Sesame a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Sésame"@fr .
+
+ns2:Allergène_Soja a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Soja"@fr .
+
+ns2:Allergène_Sulfites a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Sulfites"@fr .
+
+ns2:Beurre a ns2:Ingrédient,
+        ns2:ProduitAnimal,
+        ns2:ProduitLaitier,
+        owl:NamedIndividual ;
+    rdfs:label "Beurre"@fr ;
+    ns2:contientAllergène ns2:Allergène_Lactose,
+        ns2:Allergène_Lait .
+
+ns2:Oeuf a owl:Class ;
+    rdfs:label "Œuf"@fr ;
+    rdfs:subClassOf ns2:Ingrédient,
+        ns2:ProduitAnimal .
+
+ns2:OeufEntier a ns2:Ingrédient,
+        ns2:Oeuf,
+        ns2:ProduitAnimal,
+        owl:NamedIndividual ;
+    rdfs:label "Œuf"@fr ;
+    ns2:contientAllergène ns2:Allergène_Oeufs .
+
+ns2:PatesBle a ns2:Ingrédient,
+        ns2:IngrédientVégétal,
+        owl:NamedIndividual ;
+    rdfs:label "Pâtes de blé"@fr ;
+    ns2:aPourSousIngrédient ns2:FarineBle .
+
+ns2:PlatContenantPoisson a owl:Class ;
+    rdfs:label "Plat contenant du poisson"@fr ;
+    rdfs:comment "Définition équivalente : un plat qui contient au moins un ingrédient classé comme poisson."@fr ;
+    rdfs:subClassOf _:Nb4c7ee507d344c20ad165589cae7f2e7,
+        ns2:PlatContenantProduitAnimal ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ns2:Plat [ a owl:Restriction ;
+                        owl:onProperty ns2:contient ;
+                        owl:someValuesFrom ns2:Poisson ] ) ] .
+
+ns2:PlatContenantViande a owl:Class ;
+    rdfs:label "Plat contenant de la viande"@fr ;
+    rdfs:comment "Définition équivalente : un plat qui contient au moins un ingrédient classé comme viande."@fr ;
+    rdfs:subClassOf _:Nb4c7ee507d344c20ad165589cae7f2e7,
+        ns2:PlatContenantProduitAnimal ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ns2:Plat [ a owl:Restriction ;
+                        owl:onProperty ns2:contient ;
+                        owl:someValuesFrom ns2:Viande ] ) ] .
+
+ns2:Poulet a ns2:Ingrédient,
+        ns2:ProduitAnimal,
+        ns2:Viande,
+        owl:NamedIndividual ;
+    rdfs:label "Poulet"@fr .
+
+ns2:Salade a ns2:Ingrédient,
+        ns2:IngrédientVégétal,
+        owl:NamedIndividual ;
+    rdfs:label "Salade verte"@fr .
+
+ns2:SauceBechamel a ns2:Ingrédient,
+        owl:NamedIndividual ;
+    rdfs:label "Sauce béchamel"@fr ;
+    ns2:aPourSousIngrédient ns2:FarineBle,
+        ns2:LaitEntier .
+
+ns2:Saumon a ns2:Ingrédient,
+        ns2:Poisson,
+        ns2:ProduitAnimal,
+        owl:NamedIndividual ;
+    rdfs:label "Saumon"@fr ;
+    ns2:contientAllergène ns2:Allergène_Poissons .
+
+ns2:compatibiliteNonValidee a owl:ObjectProperty ;
+    rdfs:label "compatibilité non validée pour"@fr ;
+    rdfs:comment "R11."@fr ;
+    rdfs:domain ns2:Plat ;
+    rdfs:range ns2:Personne .
+
+ns2:doitSignalerA a owl:ObjectProperty ;
+    rdfs:label "doit signaler une présence à"@fr ;
+    rdfs:comment "R10 : signalement de la présence de lactose."@fr ;
+    rdfs:domain ns2:Plat ;
+    rdfs:range ns2:Personne .
+
+ns2:estIntolérantÀ a owl:ObjectProperty ;
+    rdfs:label "est intolérant à"@fr ;
+    rdfs:comment "Intolérance (ex. lactose), distincte d'une allergie."@fr ;
+    rdfs:domain ns2:Personne ;
+    rdfs:range ns2:Allergène .
+
+ns2:exclutIngrédient a owl:ObjectProperty ;
+    rdfs:label "exclut l'ingrédient"@fr ;
+    rdfs:domain ns2:Personne ;
+    rdfs:range ns2:Ingrédient .
+
+ns2:verificationNecessairePour a owl:ObjectProperty ;
+    rdfs:label "vérification nécessaire pour"@fr ;
+    rdfs:comment "R12 : vérifier avant de conclure à la compatibilité."@fr ;
+    rdfs:domain ns2:Plat ;
+    rdfs:range ns2:Personne .
+
+ns2:Allergène_Oeufs a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Œufs"@fr .
+
+ns2:Allergène_Poissons a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Poissons"@fr .
+
+ns2:ProduitLaitier a owl:Class ;
+    rdfs:label "Produit laitier"@fr ;
+    rdfs:subClassOf ns2:Ingrédient,
+        ns2:ProduitAnimal .
+
+ns2:Tomate a ns2:Ingrédient,
+        ns2:IngrédientVégétal,
+        owl:NamedIndividual ;
+    rdfs:label "Tomate"@fr .
+
+ns2:peutContenirTraces a owl:ObjectProperty ;
+    rdfs:label "peut contenir des traces de"@fr ;
+    rdfs:comment "Mention d'étiquetage « peut contenir des traces de »."@fr ;
+    rdfs:domain ns2:Plat ;
+    rdfs:range ns2:Allergène .
+
+ns2:Allergène_Arachide a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Arachides"@fr .
+
+ns2:Allergène_Gluten a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Gluten (céréales)"@fr .
+
+ns2:LaitEntier a ns2:Ingrédient,
+        ns2:ProduitAnimal,
+        ns2:ProduitLaitier,
+        owl:NamedIndividual ;
+    rdfs:label "Lait entier"@fr ;
+    ns2:contientAllergène ns2:Allergène_Lactose,
+        ns2:Allergène_Lait .
+
+ns2:Poisson a owl:Class ;
+    rdfs:label "Poisson"@fr ;
+    rdfs:subClassOf ns2:Ingrédient,
+        ns2:ProduitAnimal .
+
+ns2:Régime_Pescetarien a ns2:Régime,
+        owl:NamedIndividual ;
+    rdfs:label "Pescétarien"@fr .
+
+ns2:Régime_SansGluten a ns2:Régime,
+        owl:NamedIndividual ;
+    rdfs:label "Sans gluten"@fr .
+
+ns2:Régime_Vegetalien a ns2:Régime,
+        owl:NamedIndividual ;
+    rdfs:label "Végétalien"@fr .
+
+ns2:aPourSousIngrédient a owl:ObjectProperty ;
+    rdfs:label "a pour sous-ingrédient"@fr ;
+    rdfs:comment "Composition d'un ingrédient composé (ex. béchamel → lait)."@fr ;
+    rdfs:domain ns2:Ingrédient ;
+    rdfs:range ns2:Ingrédient .
+
+ns2:estAllergiqueÀ a owl:ObjectProperty ;
+    rdfs:label "est allergique à"@fr ;
+    rdfs:domain ns2:Personne ;
+    rdfs:range ns2:Allergène .
+
+ns2:Allergène_Lait a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Lait"@fr .
+
+ns2:FarineBle a ns2:Ingrédient,
+        ns2:IngrédientVégétal,
+        owl:NamedIndividual ;
+    rdfs:label "Farine de blé"@fr ;
+    ns2:contientAllergène ns2:Allergène_Gluten .
+
+ns2:IngrédientVégétal a owl:Class ;
+    rdfs:label "Ingrédient végétal"@fr ;
+    rdfs:subClassOf ns2:Ingrédient ;
+    owl:disjointWith ns2:ProduitAnimal .
+
+ns2:Régime_Vegetarien a ns2:Régime,
+        owl:NamedIndividual ;
+    rdfs:label "Végétarien"@fr .
+
+ns2:Viande a owl:Class ;
+    rdfs:label "Viande"@fr ;
+    rdfs:subClassOf ns2:Ingrédient,
+        ns2:ProduitAnimal .
+
+<urn:swrl#s> a ns1:Variable .
+
+ns2:suitRégime a owl:ObjectProperty ;
+    rdfs:label "suit le régime"@fr ;
+    rdfs:domain ns2:Personne ;
+    rdfs:range ns2:Régime .
+
+ns2:Allergène_Lactose a ns2:Allergène,
+        owl:NamedIndividual ;
+    rdfs:label "Lactose"@fr .
+
+ns2:Régime a owl:Class ;
+    rdfs:label "Régime"@fr .
+
+ns2:PlatContenantProduitAnimal a owl:Class ;
+    rdfs:label "Plat contenant un produit d'origine animale"@fr ;
+    rdfs:comment "Définition équivalente : un plat qui contient au moins un produit animal. Le raisonneur doit classer automatiquement les plats satisfaisant la définition."@fr ;
+    rdfs:subClassOf _:Nb4c7ee507d344c20ad165589cae7f2e7 ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ns2:Plat [ a owl:Restriction ;
+                        owl:onProperty ns2:contient ;
+                        owl:someValuesFrom ns2:ProduitAnimal ] ) ] .
+
+ns2:contientAllergène a owl:ObjectProperty ;
+    rdfs:label "contient l'allergène"@fr ;
+    rdfs:comment "Utilisée pour les ingrédients (porteurs) et les plats (R1, R2)."@fr ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( ns2:Plat ns2:Ingrédient ) ] ;
+    rdfs:range ns2:Allergène .
+
+ns2:estIncompatibleAvec a owl:ObjectProperty ;
+    rdfs:label "est incompatible avec"@fr ;
+    rdfs:domain ns2:Plat ;
+    rdfs:range ns2:Personne .
+
+<urn:swrl#a> a ns1:Variable .
+
+ns2:ProduitAnimal a owl:Class ;
+    rdfs:label "Produit d'origine animale"@fr ;
+    rdfs:subClassOf ns2:Ingrédient .
+
+ns2:contient a owl:ObjectProperty ;
+    rdfs:label "contient"@fr ;
+    rdfs:comment "Le plat contient cet ingrédient (directement, ou via un sous-ingrédient grâce à la règle R0)."@fr ;
+    rdfs:domain ns2:Plat ;
+    rdfs:range ns2:Ingrédient ;
+    owl:propertyChainAxiom ( ns2:contient ns2:aPourSousIngrédient ) .
+
+<urn:swrl#i> a ns1:Variable .
+
+ns2:Allergène a owl:Class ;
+    rdfs:label "Allergène"@fr .
+
+ns2:Ingrédient a owl:Class ;
+    rdfs:label "Ingrédient"@fr .
+
+ns2:Personne a owl:Class ;
+    rdfs:label "Personne"@fr .
+
+ns2:Plat a owl:Class ;
+    rdfs:label "Plat"@fr .
+
+<urn:swrl#x> a ns1:Variable .
+
+<urn:swrl#p> a ns1:Variable .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( ns2:Allergène_Lait ns2:Allergène_Lactose ns2:Allergène_Gluten ns2:Allergène_Oeufs ns2:Allergène_Arachide ns2:Allergène_Poissons ns2:Allergène_Crustaces ns2:Allergène_Soja ns2:Allergène_FruitsACoque ns2:Allergène_Celeri ns2:Allergène_Moutarde ns2:Allergène_Sesame ns2:Allergène_Sulfites ns2:Allergène_Lupin ns2:Allergène_Mollusques ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( ns2:Régime_Vegetarien ns2:Régime_Vegetalien ns2:Régime_Pescetarien ns2:Régime_SansGluten ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns2:Personne ns2:Plat ns2:Ingrédient ns2:Allergène ns2:Régime ) .
+
+_:Nb4c7ee507d344c20ad165589cae7f2e7 a owl:Restriction ;
+    owl:onProperty ns2:contient ;
+    owl:someValuesFrom ns2:ProduitAnimal .
+

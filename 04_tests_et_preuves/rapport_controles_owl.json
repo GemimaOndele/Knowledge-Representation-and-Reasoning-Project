@@ -1,0 +1,13 @@
+{
+  "triples_source": 855,
+  "triples_materielises": 892,
+  "triples_inferes_fragment": 37,
+  "classes_equivalentes_prises_en_charge": 3,
+  "individus_nommes": 41,
+  "classes_nommes": 14,
+  "proprietes_objet": 12,
+  "swrl_implications_non_executees": 13,
+  "contradictions_simples": 0,
+  "hermit_execute": false,
+  "portee": "Fragment RDFS + chaine OWL + définitions existentielles; pas un contrôle OWL complet."
+}

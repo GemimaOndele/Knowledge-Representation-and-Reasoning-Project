@@ -1,0 +1,4 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+SELECT ?ingredient WHERE {
+  :Gratin :contient ?ingredient .
+} ORDER BY ?ingredient

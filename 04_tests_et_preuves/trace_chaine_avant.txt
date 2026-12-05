@@ -1,0 +1,20 @@
+PROTOTYPE G9 — CHAÎNAGE AVANT
+Faits initiaux : 18 | faits inférés : 12 | faits totaux : 30
+G1 | porteurAllergene(sauce, lait) | R1 | prof=1 | contient(sauce, laitEcreme) + aAllergene(laitEcreme, lait)
+G1 | incompatible(menu1, gerard) | R4 | prof=1 | contient(menu1, poulet) + exclutIngredient(gerard, poulet)
+G1 | incompatible(menu1, bob) | R5 | prof=1 | contientViande(menu1) + suitRegime(bob, vegetarien)
+G1 | incompatible(menu3, bob) | R6 | prof=1 | contientPoisson(menu3) + suitRegime(bob, vegetarien)
+G1 | incompatible(menu1, clara) | R7 | prof=1 | origineAnimale(menu1) + suitRegime(clara, vegetalien)
+G1 | incompatible(menu2, diane) | R8 | prof=1 | contientGluten(menu2) + suitRegime(diane, sansGluten)
+G1 | incompatible(menu1, eric) | R9 | prof=1 | suitRegime(eric, pescetarien) + contientViande(menu1)
+G1 | signalerLactose(fanny, menu1) | R10 | prof=1 | intoleranteLactose(fanny) + contientLactose(menu1)
+G1 | compatibiliteNonValidee(menu1, alice) | R11 | prof=1 | peutContenirTraces(menu1, arachide) + estAllergiqueA(alice, arachide)
+G1 | verificationNecessaire(menu1, alice) | R12 | prof=1 | peutContenirTraces(menu1, arachide) + estAllergiqueA(alice, arachide)
+G2 | contientAllergene(menu1, lait) | R2 | prof=2 | contient(menu1, sauce) + porteurAllergene(sauce, lait)
+G3 | incompatible(menu1, alice) | R3 | prof=3 | estAllergiqueA(alice, lait) + contientAllergene(menu1, lait)
+
+CHAÎNE R1 -> R2 -> R3
+R1 : porteurAllergene(sauce, lait)
+R2 : contientAllergene(menu1, lait)
+R3 : incompatible(menu1, alice)
+IMPORTANT : l'absence de conflit déduit ne constitue pas un certificat d'innocuité.

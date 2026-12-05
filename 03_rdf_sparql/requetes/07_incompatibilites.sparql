@@ -1,0 +1,4 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+SELECT DISTINCT ?plat ?personne WHERE {
+  ?plat a :Plat ; :estIncompatibleAvec ?personne .
+} ORDER BY ?plat ?personne

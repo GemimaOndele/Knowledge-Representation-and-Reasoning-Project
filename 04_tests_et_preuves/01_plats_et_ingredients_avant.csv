@@ -1,0 +1,10 @@
+plat,ingredient
+http://www.example.org/menus-contraintes#BarreChocolat,http://www.example.org/menus-contraintes#LaitEntier
+http://www.example.org/menus-contraintes#Gratin,http://www.example.org/menus-contraintes#SauceBechamel
+http://www.example.org/menus-contraintes#Omelette,http://www.example.org/menus-contraintes#Beurre
+http://www.example.org/menus-contraintes#Omelette,http://www.example.org/menus-contraintes#OeufEntier
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#PatesBle
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#Saumon
+http://www.example.org/menus-contraintes#PouletRoti,http://www.example.org/menus-contraintes#Poulet
+http://www.example.org/menus-contraintes#SaladeTomate,http://www.example.org/menus-contraintes#Salade
+http://www.example.org/menus-contraintes#SaladeTomate,http://www.example.org/menus-contraintes#Tomate

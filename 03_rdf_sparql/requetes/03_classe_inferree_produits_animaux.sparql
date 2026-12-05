@@ -1,0 +1,4 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+SELECT ?plat WHERE {
+  ?plat a :PlatContenantProduitAnimal .
+} ORDER BY ?plat

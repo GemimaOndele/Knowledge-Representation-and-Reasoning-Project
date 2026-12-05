@@ -1,0 +1,9 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+SELECT ?plat ?personne ?statut WHERE {
+  ?plat a :Plat . ?personne a :Personne .
+  BIND(IF(EXISTS { ?plat :estIncompatibleAvec ?personne }, "incompatible",
+    IF(EXISTS { ?plat :verificationNecessairePour ?personne } ||
+       EXISTS { ?plat :compatibiliteNonValidee ?personne }, "verification_necessaire",
+       IF(EXISTS { ?plat :doitSignalerA ?personne }, "signalement_lactose",
+          "informations_insuffisantes"))) AS ?statut)
+} ORDER BY ?plat ?personne

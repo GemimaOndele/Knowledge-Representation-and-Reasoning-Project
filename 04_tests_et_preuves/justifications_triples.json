@@ -1,0 +1,298 @@
+{
+  "1": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Poisson",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "transitivité rdfs:subClassOf"
+  },
+  "2": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#ProduitLaitier",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "transitivité rdfs:subClassOf"
+  },
+  "3": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Oeuf",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "transitivité rdfs:subClassOf"
+  },
+  "4": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Viande",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "transitivité rdfs:subClassOf"
+  },
+  "5": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Beurre",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#ProduitAnimal"
+    ],
+    "justification": "héritage du type"
+  },
+  "6": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Beurre",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "7": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#LaitEntier",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#ProduitAnimal"
+    ],
+    "justification": "héritage du type"
+  },
+  "8": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#LaitEntier",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "9": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#FarineBle",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "10": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PatesBle",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "11": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Salade",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "12": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Tomate",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "13": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#OeufEntier",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#ProduitAnimal"
+    ],
+    "justification": "héritage du type"
+  },
+  "14": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#OeufEntier",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "15": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Poulet",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#ProduitAnimal"
+    ],
+    "justification": "héritage du type"
+  },
+  "16": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Poulet",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "17": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Saumon",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#ProduitAnimal"
+    ],
+    "justification": "héritage du type"
+  },
+  "18": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Saumon",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#Ingrédient"
+    ],
+    "justification": "héritage du type"
+  },
+  "19": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Gratin",
+      "http://www.example.org/menus-contraintes#contient",
+      "http://www.example.org/menus-contraintes#FarineBle"
+    ],
+    "justification": "chaîne de propriétés OWL"
+  },
+  "20": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Gratin",
+      "http://www.example.org/menus-contraintes#contient",
+      "http://www.example.org/menus-contraintes#LaitEntier"
+    ],
+    "justification": "chaîne de propriétés OWL"
+  },
+  "21": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PatesSaumon",
+      "http://www.example.org/menus-contraintes#contient",
+      "http://www.example.org/menus-contraintes#FarineBle"
+    ],
+    "justification": "chaîne de propriétés OWL"
+  },
+  "22": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PouletRoti",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#PlatContenantProduitAnimal"
+    ],
+    "justification": "classe équivalente avec restriction existentielle"
+  },
+  "23": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#BarreChocolat",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#PlatContenantProduitAnimal"
+    ],
+    "justification": "classe équivalente avec restriction existentielle"
+  },
+  "24": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Omelette",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#PlatContenantProduitAnimal"
+    ],
+    "justification": "classe équivalente avec restriction existentielle"
+  },
+  "25": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Gratin",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#PlatContenantProduitAnimal"
+    ],
+    "justification": "classe équivalente avec restriction existentielle"
+  },
+  "26": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PatesSaumon",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#PlatContenantProduitAnimal"
+    ],
+    "justification": "classe équivalente avec restriction existentielle"
+  },
+  "27": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PouletRoti",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#PlatContenantViande"
+    ],
+    "justification": "classe équivalente avec restriction existentielle"
+  },
+  "28": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PatesSaumon",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.example.org/menus-contraintes#PlatContenantPoisson"
+    ],
+    "justification": "classe équivalente avec restriction existentielle"
+  },
+  "29": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PlatContenantViande",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "http://www.example.org/menus-contraintes#PlatContenantProduitAnimal"
+    ],
+    "justification": "subsomption de restrictions existentielles"
+  },
+  "30": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PlatContenantPoisson",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "http://www.example.org/menus-contraintes#PlatContenantProduitAnimal"
+    ],
+    "justification": "subsomption de restrictions existentielles"
+  },
+  "31": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PlatContenantViande",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "Nb4c7ee507d344c20ad165589cae7f2e7"
+    ],
+    "justification": "transitivité rdfs:subClassOf"
+  },
+  "32": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PlatContenantPoisson",
+      "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "Nb4c7ee507d344c20ad165589cae7f2e7"
+    ],
+    "justification": "transitivité rdfs:subClassOf"
+  },
+  "33": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PouletRoti",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "Nb4c7ee507d344c20ad165589cae7f2e7"
+    ],
+    "justification": "héritage du type"
+  },
+  "34": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#BarreChocolat",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "Nb4c7ee507d344c20ad165589cae7f2e7"
+    ],
+    "justification": "héritage du type"
+  },
+  "35": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Omelette",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "Nb4c7ee507d344c20ad165589cae7f2e7"
+    ],
+    "justification": "héritage du type"
+  },
+  "36": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#Gratin",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "Nb4c7ee507d344c20ad165589cae7f2e7"
+    ],
+    "justification": "héritage du type"
+  },
+  "37": {
+    "triple": [
+      "http://www.example.org/menus-contraintes#PatesSaumon",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "Nb4c7ee507d344c20ad165589cae7f2e7"
+    ],
+    "justification": "héritage du type"
+  }
+}

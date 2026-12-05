@@ -1,0 +1,15 @@
+plat,personne
+http://www.example.org/menus-contraintes#BarreChocolat,http://www.example.org/menus-contraintes#Alice
+http://www.example.org/menus-contraintes#BarreChocolat,http://www.example.org/menus-contraintes#Chloe
+http://www.example.org/menus-contraintes#Gratin,http://www.example.org/menus-contraintes#Alice
+http://www.example.org/menus-contraintes#Gratin,http://www.example.org/menus-contraintes#Chloe
+http://www.example.org/menus-contraintes#Gratin,http://www.example.org/menus-contraintes#David
+http://www.example.org/menus-contraintes#Omelette,http://www.example.org/menus-contraintes#Alice
+http://www.example.org/menus-contraintes#Omelette,http://www.example.org/menus-contraintes#Chloe
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#Bob
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#Chloe
+http://www.example.org/menus-contraintes#PatesSaumon,http://www.example.org/menus-contraintes#David
+http://www.example.org/menus-contraintes#PouletRoti,http://www.example.org/menus-contraintes#Bob
+http://www.example.org/menus-contraintes#PouletRoti,http://www.example.org/menus-contraintes#Chloe
+http://www.example.org/menus-contraintes#PouletRoti,http://www.example.org/menus-contraintes#Emma
+http://www.example.org/menus-contraintes#SaladeTomate,http://www.example.org/menus-contraintes#Farid

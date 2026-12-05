@@ -1,0 +1,47 @@
+{
+  "01_plats_et_ingredients.sparql": {
+    "avant": 9,
+    "apres": 12,
+    "hermit": 12
+  },
+  "02_personnes_et_contraintes.sparql": {
+    "avant": 6,
+    "apres": 6,
+    "hermit": 6
+  },
+  "03_classe_inferree_produits_animaux.sparql": {
+    "avant": 0,
+    "apres": 5,
+    "hermit": 5
+  },
+  "04_sous_ingredients_inferes.sparql": {
+    "avant": 1,
+    "apres": 3,
+    "hermit": 3
+  },
+  "05_traces_a_verifier.sparql": {
+    "avant": 1,
+    "apres": 1,
+    "hermit": 1
+  },
+  "06_allergenes_personnalises.sparql": {
+    "avant": 0,
+    "apres": 0,
+    "hermit": 3
+  },
+  "07_incompatibilites.sparql": {
+    "avant": 0,
+    "apres": 0,
+    "hermit": 14
+  },
+  "08_decisions_prudentes.sparql": {
+    "avant": 36,
+    "apres": 36,
+    "hermit": 36
+  },
+  "09_justifications_conflits.sparql": {
+    "avant": 0,
+    "apres": 0,
+    "hermit": 14
+  }
+}

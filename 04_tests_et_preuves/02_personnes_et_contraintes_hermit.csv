@@ -1,0 +1,7 @@
+personne,allergene,regime
+http://www.example.org/menus-contraintes#Alice,http://www.example.org/menus-contraintes#Allergène_Lait,
+http://www.example.org/menus-contraintes#Bob,,http://www.example.org/menus-contraintes#Régime_Vegetarien
+http://www.example.org/menus-contraintes#Chloe,,http://www.example.org/menus-contraintes#Régime_Vegetalien
+http://www.example.org/menus-contraintes#David,,http://www.example.org/menus-contraintes#Régime_SansGluten
+http://www.example.org/menus-contraintes#Emma,,http://www.example.org/menus-contraintes#Régime_Pescetarien
+http://www.example.org/menus-contraintes#Farid,http://www.example.org/menus-contraintes#Allergène_Arachide,

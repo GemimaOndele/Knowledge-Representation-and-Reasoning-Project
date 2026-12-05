@@ -1,0 +1,6 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+SELECT ?personne ?allergene ?regime WHERE {
+  ?personne a :Personne .
+  OPTIONAL { ?personne :estAllergiqueÀ ?allergene . }
+  OPTIONAL { ?personne :suitRégime ?regime . }
+} ORDER BY ?personne ?allergene ?regime

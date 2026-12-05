@@ -1,0 +1,5 @@
+PREFIX : <http://www.example.org/menus-contraintes#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?plat ?ingredient WHERE {
+  ?plat a :Plat ; :contient ?ingredient .
+} ORDER BY ?plat ?ingredient
