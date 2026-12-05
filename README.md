@@ -22,10 +22,10 @@ Consulter [SUIVI_PROJET_G9.md](SUIVI_PROJET_G9.md) pour le suivi des séances.
 - Séances 1–2 : sujet et fiche de cadrage.
 - Séance 3 : règles et moteur de chaînage avant.
 - Séance 4 / rendu nº 5 Boostcamp : ontologie sous Protégé, échéance du 5 décembre 2026 à 23 h 59.
-- Séance 5 : RDF et requêtes SPARQL.
+- Séance 5 : présentation de l'ontologie le mardi 8 décembre, puis travaux RDF et SPARQL.
 - Séance 6 : rapport, code, démonstration et soutenance ; date à confirmer.
 
-Les livrables techniques ont été intégrés dans `main` le 5 décembre 2026. Pour le rendu nº 5, utiliser [l’ontologie OWL](01_ontologie/Menus_Contraintes_G9_Protege.owl). Le [guide technique](GUIDE_TECHNIQUE.md) détaille les règles, les graphes, les tests et la reproduction. Le rapport final et les slides seront ajoutés après validation collective. La présence d'un fichier dans le dépôt ne constitue pas une confirmation de remise sur Boostcamp.
+Les livrables techniques ont été intégrés dans `main` le 5 décembre 2026. Pour le rendu nº 5, utiliser [l’ontologie OWL réduite et ses preuves Protégé](01_ontologie/rendu5/README.md). Le [guide technique](GUIDE_TECHNIQUE.md) détaille les règles, les graphes, les tests et la reproduction. Le rapport final et les slides seront ajoutés après validation collective. La présence d'un fichier dans le dépôt ne constitue pas une confirmation de remise sur Boostcamp.
 
 ## Références officielles
 

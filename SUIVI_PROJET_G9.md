@@ -14,11 +14,11 @@
 | Séance 1 | Choix du domaine et constitution du groupe | Réalisé |
 | Séance 2 | Fiche de cadrage et références | Publié dans `07_sources_et_consigne/` |
 | Séance 3 | Prototype de règles et chaînage | Publié et testé localement |
-| Séance 4 / rendu 5 Boostcamp | Ontologie OWL et preuves HermiT | Publié sur GitHub ; remise Boostcamp non confirmée |
+| Séance 4 / rendu 5 Boostcamp | Ontologie OWL et preuves HermiT | Version réduite validée dans Protégé et captures publiées ; remise Boostcamp non confirmée |
 | Séance 5 | Graphe RDF et requêtes SPARQL | Publié et testé localement ; remise à venir |
 | Séance 6 | Rapport, code, démonstration et soutenance | Préparé ; validation collective et date à confirmer |
 
-**Priorité :** le rendu nº 5 sur Boostcamp exige l'ontologie sous Protégé avant le 5 décembre 2026 à 23 h 59. Ne pas confondre ce rendu avec le rendu final.
+**Priorité :** le rendu nº 5 sur Boostcamp exige le fichier OWL et les captures de l'inférence en jaune avec son explication avant le 5 décembre 2026 à 23 h 59. Voir [rendu 5](01_ontologie/rendu5/README.md). Présentation le mardi 8 décembre. Ne pas confondre ce rendu avec le rendu final.
 
 ## Répartition proposée pour les relectures et la soutenance
 
@@ -37,3 +37,5 @@ Il s'agit de responsabilités proposées, non d'un historique attesté des contr
 - 05/12/2026 : dépôt public créé ; organisation simplifiée, README et suivi initialisés sur main.
 - 05/12/2026 : import complet des 64 fichiers de l’archive technique, dont 61 fichiers manquants, avec vérification des empreintes Git. Documents internes du cours, captures personnelles, rapport et slides non publiés.
 - Confirmer la remise sur Boostcamp et la date de soutenance.
+
+- 05/12/2026 : ontologie de démonstration réduite (12 classes, 5 rôles, 10 individus), HermiT exécuté dans la CI puis dans Protégé Desktop, captures authentiques et journal publiés. Version complète conservée.
