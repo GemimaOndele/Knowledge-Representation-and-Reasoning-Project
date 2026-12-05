@@ -12,10 +12,10 @@
 | Étape | Livrable | État |
 |---|---|---|
 | Séance 1 | Choix du domaine et constitution du groupe | Réalisé |
-| Séance 2 | Fiche de cadrage et références | Disponible localement |
-| Séance 3 | Prototype de règles et chaînage | Disponible et testé localement |
-| Séance 4 / rendu 5 Boostcamp | Ontologie OWL et preuves HermiT | Prêt à remettre ; dépôt non confirmé |
-| Séance 5 | Graphe RDF et requêtes SPARQL | Préparé et testé ; remise à venir |
+| Séance 2 | Fiche de cadrage et références | Publié dans `07_sources_et_consigne/` |
+| Séance 3 | Prototype de règles et chaînage | Publié et testé localement |
+| Séance 4 / rendu 5 Boostcamp | Ontologie OWL et preuves HermiT | Publié sur GitHub ; remise Boostcamp non confirmée |
+| Séance 5 | Graphe RDF et requêtes SPARQL | Publié et testé localement ; remise à venir |
 | Séance 6 | Rapport, code, démonstration et soutenance | Préparé ; validation collective et date à confirmer |
 
 **Priorité :** le rendu nº 5 sur Boostcamp exige l'ontologie sous Protégé avant le 5 décembre 2026 à 23 h 59. Ne pas confondre ce rendu avec le rendu final.
@@ -35,5 +35,5 @@ Il s'agit de responsabilités proposées, non d'un historique attesté des contr
 ## Journal
 
 - 05/12/2026 : dépôt public créé ; organisation simplifiée, README et suivi initialisés sur main.
-- Importer progressivement les livrables, vérifier les fichiers avant publication et ne pas publier les documents internes du cours.
+- 05/12/2026 : import complet des 64 fichiers de l’archive technique, dont 61 fichiers manquants, avec vérification des empreintes Git. Documents internes du cours, captures personnelles, rapport et slides non publiés.
 - Confirmer la remise sur Boostcamp et la date de soutenance.
