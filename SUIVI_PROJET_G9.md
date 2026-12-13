@@ -39,3 +39,5 @@ Il s'agit de responsabilités proposées, non d'un historique attesté des contr
 - Confirmer la remise sur Boostcamp et la date de soutenance.
 
 - 05/12/2026 : ontologie de démonstration réduite (12 classes, 5 rôles, 10 individus), HermiT exécuté dans la CI puis dans Protégé Desktop, captures authentiques et journal publiés. Version complète conservée.
+
+- 13/12/2026 : retour de l'enseignante sur le rendu 5 pris en compte ; nouvelle contrainte sur Plat, export Turtle, validation HermiT et notebook de démonstration. La remise finale sur Boostcamp et la répétition collective restent à confirmer.

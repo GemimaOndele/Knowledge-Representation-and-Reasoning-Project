@@ -1,0 +1,47 @@
+@prefix : <http://www.example.org/menus-contraintes#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<http://www.example.org/menus-contraintes> a owl:Ontology ;
+ rdfs:label "Menus et contraintes alimentaires"@fr ;
+ rdfs:comment "Groupe G9 — Gemima ONDELE POUROU ; Omar KRARTI ; Elias CREMNITER ; Yaye Aminata DIAGNE. Rendu 5 : OWL, hiérarchie, classes définies et inférences. OWL travaille en monde ouvert : une absence d'information ne prouve pas l'absence d'allergène."@fr,
+ "Ontologie du projet KRR, groupe G9, sujet 7 : composition des plats et compatibilité avec allergies, exclusions et régimes. Principe : « non renseigné » ≠ « absent » (hypothèse du monde ouvert, aucune absence n'est déduite d'une absence d'information)."@fr,
+ "Version de démonstration du rendu 5 : extrait du projet complet. Le jeu de données ne prétend pas décrire exhaustivement les recettes ni établir une compatibilité alimentaire. Les règles et les régimes complémentaires sont conservés dans le projet complet."@fr ;
+ rdfs:seeAlso <https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-des-denrees-alimentaires-les-regles-connaitre>, <https://www.sante.fr/allergenes-alimentaires> .
+:Alice a :Personne, owl:NamedIndividual ; rdfs:label "Alice (allergique au lait)"@fr ; :estAllergiqueÀ :Allergène_Lait .
+:Gratin a :Plat, owl:NamedIndividual ; rdfs:label "Gratin de pommes de terre"@fr ; :contient :SauceBechamel .
+:PatesSaumon a :Plat, owl:NamedIndividual ; rdfs:label "Pâtes au saumon"@fr ; :contient :PatesBle, :Saumon .
+:PlatContenantPoisson a owl:Class ; rdfs:label "Plat contenant du poisson"@fr ; rdfs:comment "Définition équivalente : un plat qui contient au moins un ingrédient classé comme poisson."@fr ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Plat [ a owl:Restriction ; owl:onProperty :contient ; owl:someValuesFrom :Poisson ] ) ] .
+:PlatContenantProduitAnimal a owl:Class ; rdfs:label "Plat contenant un produit d'origine animale"@fr ; rdfs:comment "Définition équivalente : un plat qui contient au moins un produit animal. Le raisonneur doit classer automatiquement les plats satisfaisant la définition."@fr ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Plat [ a owl:Restriction ; owl:onProperty :contient ; owl:someValuesFrom :ProduitAnimal ] ) ] .
+:PlatContenantViande a owl:Class ; rdfs:label "Plat contenant de la viande"@fr ; rdfs:comment "Définition équivalente : un plat qui contient au moins un ingrédient classé comme viande."@fr ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Plat [ a owl:Restriction ; owl:onProperty :contient ; owl:someValuesFrom :Viande ] ) ] .
+:PouletRoti a :Plat, owl:NamedIndividual ; rdfs:label "Poulet rôti"@fr ; :contient :Poulet .
+:IngrédientVégétal a owl:Class ; rdfs:label "Ingrédient végétal"@fr ; rdfs:subClassOf :Ingrédient ; owl:disjointWith :ProduitAnimal .
+:LaitEntier a :ProduitLaitier, owl:NamedIndividual ; rdfs:label "Lait entier"@fr ; :contientAllergène :Allergène_Lait .
+:PatesBle a :IngrédientVégétal, owl:NamedIndividual ; rdfs:label "Pâtes de blé"@fr .
+:Poulet a :Viande, owl:NamedIndividual ; rdfs:label "Poulet"@fr .
+:ProduitLaitier a owl:Class ; rdfs:label "Produit laitier"@fr ; rdfs:subClassOf :ProduitAnimal .
+:SauceBechamel a :Ingrédient, owl:NamedIndividual ; rdfs:label "Sauce béchamel"@fr ; :aPourSousIngrédient :LaitEntier .
+:Saumon a :Poisson, owl:NamedIndividual ; rdfs:label "Saumon"@fr .
+:estAllergiqueÀ a owl:ObjectProperty ; rdfs:label "est allergique à"@fr ; rdfs:domain :Personne ; rdfs:range :Allergène .
+:estIncompatibleAvec a owl:ObjectProperty ; rdfs:label "est incompatible avec"@fr ; rdfs:domain :Plat ; rdfs:range :Personne .
+:Allergène_Lait a :Allergène, owl:NamedIndividual ; rdfs:label "Lait"@fr .
+:Poisson a owl:Class ; rdfs:label "Poisson"@fr ; rdfs:subClassOf :ProduitAnimal .
+:Viande a owl:Class ; rdfs:label "Viande"@fr ; rdfs:subClassOf :ProduitAnimal .
+:aPourSousIngrédient a owl:ObjectProperty ; rdfs:label "a pour sous-ingrédient"@fr ; rdfs:comment "Composition d'un ingrédient composé (ex. béchamel → lait)."@fr ; rdfs:domain :Ingrédient ; rdfs:range :Ingrédient .
+:Allergène a owl:Class ; rdfs:label "Allergène"@fr .
+:Personne a owl:Class ; rdfs:label "Personne"@fr .
+:ProduitAnimal a owl:Class ; rdfs:label "Produit d'origine animale"@fr ; rdfs:subClassOf :Ingrédient .
+:contientAllergène a owl:ObjectProperty ; rdfs:label "contient l'allergène"@fr ; rdfs:comment "Utilisée pour les ingrédients (porteurs) et les plats (R1, R2)."@fr ; rdfs:domain [ a owl:Class ; owl:unionOf ( :Ingrédient :Plat ) ] ; rdfs:range :Allergène .
+:contient a owl:ObjectProperty ; rdfs:label "contient"@fr ; rdfs:comment "Le plat contient cet ingrédient (directement, ou via un sous-ingrédient grâce à la chaîne de propriétés OWL)."@fr ; rdfs:domain :Plat ; rdfs:range :Ingrédient ; owl:propertyChainAxiom ( :contient :aPourSousIngrédient ) .
+:Ingrédient a owl:Class ; rdfs:label "Ingrédient"@fr .
+:Plat a owl:Class ; rdfs:label "Plat"@fr ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :contient ; owl:someValuesFrom :Ingrédient ] .
+[] a owl:AllDisjointClasses ; owl:members ( :Allergène :Ingrédient :Personne :Plat ) .
+<urn:swrl#s> a swrl:Variable .
+<urn:swrl#x> a swrl:Variable .
+<urn:swrl#i> a swrl:Variable .
+<urn:swrl#a> a swrl:Variable .
+<urn:swrl#p> a swrl:Variable .
+[] a swrl:Imp ; rdfs:label "R1" ; rdfs:comment "Si un sous-ingrédient contient un allergène, l'ingrédient qui le contient est porteur de cet allergène."@fr ; swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:argument1 <urn:swrl#i> ; swrl:classPredicate :Ingrédient ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#i> ; swrl:argument2 <urn:swrl#s> ; swrl:propertyPredicate :aPourSousIngrédient ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#s> ; swrl:argument2 <urn:swrl#a> ; swrl:propertyPredicate :contientAllergène ] ; rdf:rest () ] ] ] ; swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#i> ; swrl:argument2 <urn:swrl#a> ; swrl:propertyPredicate :contientAllergène ] ; rdf:rest () ] .
+[] a swrl:Imp ; rdfs:label "R3" ; rdfs:comment "Si une personne est allergique à un allergène présent dans un plat, le plat est incompatible avec elle."@fr ; swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:argument1 <urn:swrl#p> ; swrl:classPredicate :Plat ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:argument1 <urn:swrl#x> ; swrl:classPredicate :Personne ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#p> ; swrl:argument2 <urn:swrl#a> ; swrl:propertyPredicate :contientAllergène ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#x> ; swrl:argument2 <urn:swrl#a> ; swrl:propertyPredicate :estAllergiqueÀ ] ; rdf:rest () ] ] ] ] ; swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#p> ; swrl:argument2 <urn:swrl#x> ; swrl:propertyPredicate :estIncompatibleAvec ] ; rdf:rest () ] .
+[] a swrl:Imp ; rdfs:label "R2" ; rdfs:comment "Si un plat contient un ingrédient porteur d'un allergène, le plat contient cet allergène."@fr ; swrl:body [ a swrl:AtomList ; rdf:first [ a swrl:ClassAtom ; swrl:argument1 <urn:swrl#p> ; swrl:classPredicate :Plat ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#p> ; swrl:argument2 <urn:swrl#i> ; swrl:propertyPredicate :contient ] ; rdf:rest [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#i> ; swrl:argument2 <urn:swrl#a> ; swrl:propertyPredicate :contientAllergène ] ; rdf:rest () ] ] ] ; swrl:head [ a swrl:AtomList ; rdf:first [ a swrl:IndividualPropertyAtom ; swrl:argument1 <urn:swrl#p> ; swrl:argument2 <urn:swrl#a> ; swrl:propertyPredicate :contientAllergène ] ; rdf:rest () ] .

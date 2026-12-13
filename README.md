@@ -31,3 +31,6 @@ Les livrables techniques ont été intégrés dans `main` le 5 décembre 2026. P
 
 - [DGCCRF — Étiquetage des denrées alimentaires](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-des-denrees-alimentaires-les-regles-connaitre)
 - [Santé.fr — Allergènes alimentaires](https://www.sante.fr/allergenes-alimentaires)
+
+## Séance 6 — 14 décembre 2026
+[Ontologie corrigée et notebook de soutenance](06_rendu_final/README.md). Présentation : 8 minutes + 4 minutes de questions. Le rendu 5 est conservé séparément.

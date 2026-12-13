@@ -1,0 +1,23 @@
+name: Démo Colab G9 finale
+on:
+  push:
+    branches: [main]
+    paths:
+      - '06_rendu_final/**'
+      - '.github/workflows/demo-colab-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notebook:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06_rendu_final
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install rdflib==7.5.0 owlrl==7.1.4 nbformat pandas ipython
+      - run: python test_colab.py
